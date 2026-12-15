@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --hearth-bg: #faf6f0;
+  --hearth-surface: #ffffff;
+  --hearth-ink: #221a14;
+  --hearth-ember: #e0643b;
+}
+
+html,
+body {
+  background-color: var(--hearth-bg);
+  color: var(--hearth-ink);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Warm subtle scrollbar for workspace drawers */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(61, 47, 36, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
