@@ -4,10 +4,11 @@
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "dev:web": "pnpm --filter @hearth/web dev",
-    "dev:api": "pnpm --filter @hearth/api dev",
+    "dev:frontend": "pnpm --filter @hearth/frontend dev",
+    "dev:backend": "pnpm --filter @hearth/backend dev",
     "build": "pnpm -r build",
-    "build:web": "pnpm --filter @hearth/shared build && pnpm --filter @hearth/web build",
+    "build:frontend": "pnpm --filter @hearth/shared build && pnpm --filter @hearth/frontend build",
+    "build:backend": "pnpm --filter @hearth/shared build && pnpm --filter @hearth/db build && pnpm --filter @hearth/backend build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint"
