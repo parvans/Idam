@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-**Project Name:** Hearth (Working Title)  
+**Project Name:** Idam
 **Document Version:** 1.0  
 **Status:** Draft / Ready for Engineering Review  
 
@@ -10,7 +10,7 @@
 Remote and hybrid teams suffer from two competing problems: **scheduling friction** (needing a calendar link just to ask a 30-second question) and **surveillance fatigue** (always-on webcam grids that feel invasive and exhausting). Traditional chat tools flatten human presence into binary green/red dots, stripping away the ambient social cues and spontaneous hallway moments that make in-person offices feel warm and collaborative.
 
 ### 1.2 Product Vision
-**Hearth** is a human-centric virtual workspace that restores the natural flow of working together in person. It replaces meeting links and rigid status indicators with spatial awareness, zero-friction walk-up audio, expressive micro-cues, and persistent collaborative rooms—while strictly respecting deep-focus boundaries.
+**Idam** is a human-centric virtual workspace that restores the natural flow of working together in person. It replaces meeting links and rigid status indicators with spatial awareness, zero-friction walk-up audio, expressive micro-cues, and persistent collaborative rooms—while strictly respecting deep-focus boundaries.
 
 ### 1.3 Success Metrics (KPIs)
 * **Spontaneous Interaction Rate:** $\ge 60\%$ of daily voice huddles initiated without a calendar invite or pre-scheduled link.

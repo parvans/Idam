@@ -11,7 +11,7 @@ import type {
   FloorplanLayout,
   PinnedLink,
   UserRole,
-} from '@hearth/shared';
+} from '@idam/shared';
 
 export const users = pgTable('users', {
   id: text('id').primaryKey(),

@@ -19,8 +19,8 @@ import {
   type PresenceMember,
   type RoomArtifact,
   type ShoulderTapState,
-} from '@hearth/shared';
-import { hearthApi } from '@/adapters/apiClient';
+} from '@idam/shared';
+import { idamApi } from '@/adapters/apiClient';
 
 export interface WaveRipple {
   id: string;
@@ -119,7 +119,7 @@ const INITIAL_ME: PresenceMember = {
   vx: 0,
   vy: 0,
   deskState: 'OPEN_DOOR',
-  activityPointer: 'Exploring Hearth spatial floorplan',
+  activityPointer: 'Exploring Idam spatial floorplan',
   currentZoneId: 'zone-open-floor',
   currentRoomId: null,
   huddleId: null,
@@ -129,7 +129,7 @@ const INITIAL_ME: PresenceMember = {
   isSpeaking: false,
   audioLevel: 0,
   trinkets: ['lamp', 'duck'],
-  statusQuote: 'Building Hearth',
+  statusQuote: 'Building Idam',
 };
 
 function recomputeHuddles(
@@ -442,7 +442,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       };
     });
     const slug = get().layout.workspaceSlug;
-    void hearthApi.createPostIt(slug, { deskId, recipientId, message, color });
+    void idamApi.createPostIt(slug, { deskId, recipientId, message, color });
   },
 
   markPostItRead: (id) => {
@@ -452,7 +452,7 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       ),
     }));
     const slug = get().layout.workspaceSlug;
-    void hearthApi.markPostItRead(slug, id);
+    void idamApi.markPostItRead(slug, id);
   },
 
   setAmbientSound: (patch) =>

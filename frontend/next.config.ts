@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@hearth/shared'],
+  transpilePackages: ['@idam/shared'],
 };
 
 export default nextConfig;

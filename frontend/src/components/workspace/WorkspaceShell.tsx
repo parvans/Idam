@@ -102,21 +102,21 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
 
       {/* Top Floating Header Bar */}
       <header className="pointer-events-none fixed inset-x-0 top-4 z-30 flex flex-wrap items-center justify-between gap-3 px-5">
-        <div className="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-hearth-stone bg-white/95 px-3.5 py-2 shadow-dock backdrop-blur">
+        <div className="pointer-events-auto flex items-center gap-2.5 rounded-2xl border border-idam-stone bg-white/95 px-3.5 py-2 shadow-dock backdrop-blur">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-hearth-ember text-white">
+            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-idam-ember text-white">
               <Sparkles className="h-4 w-4" />
             </span>
-            <span className="text-sm font-bold text-hearth-ink">{layout.name}</span>
+            <span className="text-sm font-bold text-idam-ink">{layout.name}</span>
           </Link>
 
-          <span className="h-4 w-px bg-hearth-stone" />
+          <span className="h-4 w-px bg-idam-stone" />
 
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-hearth-bark">
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-idam-bark">
             {currentZone?.type === 'MEETING_ROOM' ? (
-              <Lock className="h-3.5 w-3.5 text-hearth-amber" />
+              <Lock className="h-3.5 w-3.5 text-idam-amber" />
             ) : (
-              <Compass className="h-3.5 w-3.5 text-hearth-ember" />
+              <Compass className="h-3.5 w-3.5 text-idam-ember" />
             )}
             {currentZone?.name ?? 'Open Studio Floor'}
           </span>
@@ -127,17 +127,17 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
           {me.currentRoomId && (
             <Link
               href={`/workspace/${workspaceSlug}/room/${me.currentRoomId}`}
-              className="inline-flex items-center gap-2 rounded-2xl bg-hearth-ink px-4 py-2 text-xs font-semibold text-white shadow-dock transition hover:opacity-90"
+              className="inline-flex items-center gap-2 rounded-2xl bg-idam-ink px-4 py-2 text-xs font-semibold text-white shadow-dock transition hover:opacity-90"
             >
-              <DoorOpen className="h-4 w-4 text-hearth-amber" />
+              <DoorOpen className="h-4 w-4 text-idam-amber" />
               Enter {currentZone?.name} Whiteboard &amp; Screen Share
             </Link>
           )}
 
           {myHuddle && (
-            <div className="flex items-center gap-2 rounded-2xl border border-hearth-sage/40 bg-white/95 px-3.5 py-1.5 text-xs shadow-dock backdrop-blur">
-              <Users className="h-3.5 w-3.5 text-hearth-sage" />
-              <span className="font-bold text-hearth-ink">
+            <div className="flex items-center gap-2 rounded-2xl border border-idam-sage/40 bg-white/95 px-3.5 py-1.5 text-xs shadow-dock backdrop-blur">
+              <Users className="h-3.5 w-3.5 text-idam-sage" />
+              <span className="font-bold text-idam-ink">
                 Huddle ({myHuddle.memberIds.length})
               </span>
               <button
@@ -145,15 +145,15 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
                 onClick={() => toggleHuddleRecapCapture(myHuddle.id)}
                 className={`rounded-lg px-2 py-1 text-[11px] font-semibold transition ${
                   myHuddle.isCapturingRecap
-                    ? 'bg-hearth-rose text-white'
-                    : 'bg-hearth-cream text-hearth-bark hover:bg-hearth-sand'
+                    ? 'bg-idam-rose text-white'
+                    : 'bg-idam-cream text-idam-bark hover:bg-idam-sand'
                 }`}
               >
                 {myHuddle.isCapturingRecap ? '● Capturing Recap' : 'Capture Recap'}
               </button>
               <Link
                 href={`/workspace/${workspaceSlug}/room/room-design-studio`}
-                className="rounded-lg bg-hearth-ember px-2.5 py-1 text-[11px] font-semibold text-white"
+                className="rounded-lg bg-idam-ember px-2.5 py-1 text-[11px] font-semibold text-white"
               >
                 Annotate
               </Link>
@@ -168,8 +168,8 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
             onClick={() => setSpatialAudioEnabled((v) => !v)}
             className={`inline-flex items-center gap-1.5 rounded-2xl border px-3.5 py-2 text-xs font-semibold shadow-dock backdrop-blur transition ${
               spatialAudioEnabled
-                ? 'border-hearth-sage bg-hearth-sage text-white'
-                : 'border-hearth-stone bg-white/95 text-hearth-ink hover:bg-hearth-cream'
+                ? 'border-idam-sage bg-idam-sage text-white'
+                : 'border-idam-stone bg-white/95 text-idam-ink hover:bg-idam-cream'
             }`}
           >
             {spatialAudioEnabled ? (
@@ -182,7 +182,7 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
 
           <Link
             href={`/workspace/${workspaceSlug}/settings`}
-            className="rounded-2xl border border-hearth-stone bg-white/95 p-2.5 text-hearth-ink shadow-dock backdrop-blur transition hover:bg-hearth-cream"
+            className="rounded-2xl border border-idam-stone bg-white/95 p-2.5 text-idam-ink shadow-dock backdrop-blur transition hover:bg-idam-cream"
             title="Space Builder & Integrations"
           >
             <Settings className="h-4 w-4" />
@@ -193,8 +193,8 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
             onClick={() => setDrawerOpen((v) => !v)}
             className={`rounded-2xl border p-2.5 shadow-dock backdrop-blur transition ${
               drawerOpen
-                ? 'border-hearth-ink bg-hearth-ink text-white'
-                : 'border-hearth-stone bg-white/95 text-hearth-ink hover:bg-hearth-cream'
+                ? 'border-idam-ink bg-idam-ink text-white'
+                : 'border-idam-stone bg-white/95 text-idam-ink hover:bg-idam-cream'
             }`}
             title="Toggle Studio Panel"
           >
@@ -205,12 +205,12 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
 
       {/* Camera-attached Screen Share / Webcam preview pip when user toggles them */}
       {(me.isCameraOn || me.isScreenSharing) && (
-        <div className="fixed bottom-24 right-5 z-20 flex w-60 flex-col gap-2 rounded-2xl border border-hearth-stone bg-hearth-ink p-3 text-white shadow-dock">
+        <div className="fixed bottom-24 right-5 z-20 flex w-60 flex-col gap-2 rounded-2xl border border-idam-stone bg-idam-ink p-3 text-white shadow-dock">
           <div className="flex items-center justify-between text-[11px] font-semibold">
             <span>{me.isScreenSharing ? 'Screen Share Active' : 'Camera Preview'}</span>
             <Link
               href={`/workspace/${workspaceSlug}/room/room-design-studio`}
-              className="text-hearth-amber hover:underline"
+              className="text-idam-amber hover:underline"
             >
               Open Annotation →
             </Link>

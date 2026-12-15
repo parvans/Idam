@@ -1,5 +1,5 @@
 {
-  "name": "@hearth/frontend",
+  "name": "@idam/frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@hearth/shared": "workspace:*",
+    "@idam/shared": "workspace:*",
     "lucide-react": "^0.475.0",
     "next": "^15.2.0",
     "react": "^19.0.0",

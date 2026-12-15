@@ -74,7 +74,7 @@ describe('Phase 2 Virtual Office UI & Store', () => {
     const audioRef = { current: null };
     render(
       <RightDrawer
-        workspaceSlug="hearth-hq"
+        workspaceSlug="idam-hq"
         open={true}
         onClose={() => {}}
         audioClientRef={audioRef}

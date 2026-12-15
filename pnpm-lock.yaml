@@ -172,10 +172,10 @@ importers:
 
   backend:
     dependencies:
-      '@hearth/db':
+      '@idam/db':
         specifier: workspace:*
         version: link:../packages/db
-      '@hearth/shared':
+      '@idam/shared':
         specifier: workspace:*
         version: link:../packages/shared
       '@nestjs/common':
@@ -224,7 +224,7 @@ importers:
 
   frontend:
     dependencies:
-      '@hearth/shared':
+      '@idam/shared':
         specifier: workspace:*
         version: link:../packages/shared
       lucide-react:
@@ -291,7 +291,7 @@ importers:
 
   packages/db:
     dependencies:
-      '@hearth/shared':
+      '@idam/shared':
         specifier: workspace:*
         version: link:../shared
       drizzle-orm:

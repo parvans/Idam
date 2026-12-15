@@ -3,10 +3,10 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { Test } from '@nestjs/testing';
 import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { DEFAULT_OFFICE_LAYOUT } from '@hearth/shared';
+import { DEFAULT_OFFICE_LAYOUT } from '@idam/shared';
 import { AppModule } from './app.module';
 
-describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
+describe('Idam API (Phase 4 REST, Auth & RBAC)', () => {
   let app: INestApplication;
 
   beforeAll(async () => {
@@ -38,19 +38,19 @@ describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
 
     const memberRes = await request(app.getHttpServer())
       .post('/api/auth/magic-link')
-      .send({ email: 'new.member@hearth.studio', name: 'New Member' })
+      .send({ email: 'new.member@idam.studio', name: 'New Member' })
       .expect(201);
     const memberToken = memberRes.body.token as string;
 
     // Member can read workspace
     await request(app.getHttpServer())
-      .get('/api/workspaces/hearth-hq')
+      .get('/api/workspaces/idam-hq')
       .set('Authorization', `Bearer ${memberToken}`)
       .expect(200);
 
     // Member cannot overwrite office layout (Owner only)
     await request(app.getHttpServer())
-      .put('/api/workspaces/hearth-hq/layout')
+      .put('/api/workspaces/idam-hq/layout')
       .set('Authorization', `Bearer ${memberToken}`)
       .send(DEFAULT_OFFICE_LAYOUT)
       .expect(403);
@@ -58,14 +58,14 @@ describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
     // Owner can update office layout
     const updatedLayout = {
       ...DEFAULT_OFFICE_LAYOUT,
-      name: 'Hearth Studio HQ v2',
+      name: 'Idam Studio HQ v2',
     };
     const putRes = await request(app.getHttpServer())
-      .put('/api/workspaces/hearth-hq/layout')
+      .put('/api/workspaces/idam-hq/layout')
       .set('Authorization', `Bearer ${ownerToken}`)
       .send(updatedLayout)
       .expect(200);
-    expect(putRes.body.layout.name).toBe('Hearth Studio HQ v2');
+    expect(putRes.body.layout.name).toBe('Idam Studio HQ v2');
   });
 
   it('creates and reads Desk Post-It notes', async () => {
@@ -75,7 +75,7 @@ describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
     const ownerToken = demoRes.body.token as string;
 
     const createRes = await request(app.getHttpServer())
-      .post('/api/workspaces/hearth-hq/postits')
+      .post('/api/workspaces/idam-hq/postits')
       .set('Authorization', `Bearer ${ownerToken}`)
       .send({
         deskId: 'desk-leo',
@@ -89,7 +89,7 @@ describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
     expect(createRes.body.postIt.readAt).toBeNull();
 
     const readRes = await request(app.getHttpServer())
-      .post(`/api/workspaces/hearth-hq/postits/${noteId}/read`)
+      .post(`/api/workspaces/idam-hq/postits/${noteId}/read`)
       .set('Authorization', `Bearer ${ownerToken}`)
       .expect(201);
     expect(readRes.body.postIt.readAt).toBeTruthy();
@@ -106,26 +106,26 @@ describe('Hearth API (Phase 4 REST, Auth & RBAC)', () => {
 
     // Allowed inside Design Studio
     const roomRes = await request(app.getHttpServer())
-      .get('/api/workspaces/hearth-hq/rooms/room-design-studio')
+      .get('/api/workspaces/idam-hq/rooms/room-design-studio')
       .set('Authorization', `Bearer ${guestToken}`)
       .expect(200);
     expect(roomRes.body.artifact.roomId).toBe('room-design-studio');
 
     // Blocked from workspace floorplan roaming
     await request(app.getHttpServer())
-      .get('/api/workspaces/hearth-hq')
+      .get('/api/workspaces/idam-hq')
       .set('Authorization', `Bearer ${guestToken}`)
       .expect(403);
 
     // Blocked from other Meeting Rooms
     await request(app.getHttpServer())
-      .get('/api/workspaces/hearth-hq/rooms/room-war-room')
+      .get('/api/workspaces/idam-hq/rooms/room-war-room')
       .set('Authorization', `Bearer ${guestToken}`)
       .expect(403);
 
     // Blocked from workspace Post-Its
     await request(app.getHttpServer())
-      .get('/api/workspaces/hearth-hq/postits')
+      .get('/api/workspaces/idam-hq/postits')
       .set('Authorization', `Bearer ${guestToken}`)
       .expect(403);
   });

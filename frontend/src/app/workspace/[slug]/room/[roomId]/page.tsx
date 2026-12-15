@@ -24,7 +24,7 @@ import { RoomArtifactsPanel } from '@/components/room/RoomArtifactsPanel';
 function FocusedRoomContent() {
   const params = useParams<{ slug: string; roomId: string }>();
   const searchParams = useSearchParams();
-  const slug = params?.slug ?? 'hearth-hq';
+  const slug = params?.slug ?? 'idam-hq';
   const roomId = params?.roomId ?? 'room-design-studio';
 
   const isGuest = searchParams.get('guest') === 'true';
@@ -78,28 +78,28 @@ function FocusedRoomContent() {
   };
 
   return (
-    <div className="flex h-screen flex-col bg-hearth-cream text-hearth-ink">
+    <div className="flex h-screen flex-col bg-idam-cream text-idam-ink">
       {/* Top Room Header + Background Spatial Audio Bar */}
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-hearth-stone bg-white px-5 py-3 shadow-sm">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-idam-stone bg-white px-5 py-3 shadow-sm">
         <div className="flex items-center gap-3">
           {!isGuest ? (
             <Link
               href={`/workspace/${slug}`}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-hearth-stone bg-hearth-cream px-3 py-1.5 text-xs font-semibold text-hearth-ink hover:bg-hearth-sand"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-idam-stone bg-idam-cream px-3 py-1.5 text-xs font-semibold text-idam-ink hover:bg-idam-sand"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Back to Office Floor
             </Link>
           ) : (
-            <span className="inline-flex items-center gap-1.5 rounded-xl bg-hearth-amber/15 px-3 py-1.5 text-xs font-semibold text-hearth-bark">
-              <Lock className="h-3.5 w-3.5 text-hearth-amber" />
+            <span className="inline-flex items-center gap-1.5 rounded-xl bg-idam-amber/15 px-3 py-1.5 text-xs font-semibold text-idam-bark">
+              <Lock className="h-3.5 w-3.5 text-idam-amber" />
               Guest Pass • Scoped to {roomTitle}
             </span>
           )}
 
           <div>
-            <h1 className="text-sm font-bold text-hearth-ink">{roomTitle}</h1>
-            <p className="text-[11px] text-hearth-bark/75">
+            <h1 className="text-sm font-bold text-idam-ink">{roomTitle}</h1>
+            <p className="text-[11px] text-idam-bark/75">
               Audio Isolated • {occupants.length + 1} in room ({displayName}
               {occupants.length > 0 ? `, ${occupants.map((o) => o.name).join(', ')}` : ''})
             </p>
@@ -107,14 +107,14 @@ function FocusedRoomContent() {
         </div>
 
         {/* Mode Switcher */}
-        <div className="flex items-center gap-1 rounded-xl bg-hearth-cream p-1 text-xs font-semibold">
+        <div className="flex items-center gap-1 rounded-xl bg-idam-cream p-1 text-xs font-semibold">
           <button
             type="button"
             onClick={() => setMode('WHITEBOARD')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
               mode === 'WHITEBOARD'
-                ? 'bg-white text-hearth-ink shadow-sm'
-                : 'text-hearth-bark/75 hover:text-hearth-ink'
+                ? 'bg-white text-idam-ink shadow-sm'
+                : 'text-idam-bark/75 hover:text-idam-ink'
             }`}
           >
             <PenTool className="h-3.5 w-3.5" />
@@ -125,8 +125,8 @@ function FocusedRoomContent() {
             onClick={() => setMode('SCREEN')}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
               mode === 'SCREEN'
-                ? 'bg-white text-hearth-ink shadow-sm'
-                : 'text-hearth-bark/75 hover:text-hearth-ink'
+                ? 'bg-white text-idam-ink shadow-sm'
+                : 'text-idam-bark/75 hover:text-idam-ink'
             }`}
           >
             <MonitorUp className="h-3.5 w-3.5" />
@@ -142,8 +142,8 @@ function FocusedRoomContent() {
               onClick={handleToggleRecap}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
                 capturingRecap
-                  ? 'bg-hearth-rose text-white'
-                  : 'border border-hearth-stone bg-hearth-cream text-hearth-ink hover:bg-hearth-sand'
+                  ? 'bg-idam-rose text-white'
+                  : 'border border-idam-stone bg-idam-cream text-idam-ink hover:bg-idam-sand'
               }`}
             >
               {capturingRecap ? (
@@ -153,7 +153,7 @@ function FocusedRoomContent() {
                 </>
               ) : (
                 <>
-                  <Sparkles className="h-3.5 w-3.5 text-hearth-ember" />
+                  <Sparkles className="h-3.5 w-3.5 text-idam-ember" />
                   Capture Recap
                 </>
               )}
@@ -165,8 +165,8 @@ function FocusedRoomContent() {
             onClick={toggleMyMute}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold ${
               me.isMuted
-                ? 'bg-hearth-rose/10 text-hearth-rose'
-                : 'bg-hearth-sage text-white'
+                ? 'bg-idam-rose/10 text-idam-rose'
+                : 'bg-idam-sage text-white'
             }`}
           >
             {me.isMuted ? <MicOff className="h-3.5 w-3.5" /> : <Mic className="h-3.5 w-3.5" />}
@@ -177,7 +177,7 @@ function FocusedRoomContent() {
             type="button"
             onClick={toggleMyCamera}
             className={`rounded-xl p-2 ${
-              me.isCameraOn ? 'bg-hearth-ink text-white' : 'bg-hearth-cream text-hearth-bark'
+              me.isCameraOn ? 'bg-idam-ink text-white' : 'bg-idam-cream text-idam-bark'
             }`}
             aria-label="Toggle room camera"
           >
@@ -213,7 +213,7 @@ export default function FocusedRoomPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex h-screen items-center justify-center bg-hearth-cream text-sm text-hearth-bark">
+        <div className="flex h-screen items-center justify-center bg-idam-cream text-sm text-idam-bark">
           Opening collaboration room…
         </div>
       }

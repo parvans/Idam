@@ -7,14 +7,14 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import type { UserRole } from '@hearth/shared';
-import { verifyHearthToken, type HearthJwtPayload } from '../common/jwt';
+import type { UserRole } from '@idam/shared';
+import { verifyIdamToken, type IdamJwtPayload } from '../common/jwt';
 import { ALLOW_GUEST_ROOM_KEY, ROLES_KEY } from './roles.decorator';
 
 export interface AuthenticatedRequest {
   headers: Record<string, string | string[] | undefined>;
   params: Record<string, string | undefined>;
-  user?: HearthJwtPayload;
+  user?: IdamJwtPayload;
 }
 
 @Injectable()
@@ -26,9 +26,9 @@ export class AuthGuard implements CanActivate {
       throw new UnauthorizedException('Missing Bearer authorization token');
     }
     const token = authHeader.slice('Bearer '.length).trim();
-    const payload = verifyHearthToken(token);
+    const payload = verifyIdamToken(token);
     if (!payload) {
-      throw new UnauthorizedException('Invalid or expired Hearth session token');
+      throw new UnauthorizedException('Invalid or expired Idam session token');
     }
     req.user = payload;
     return true;

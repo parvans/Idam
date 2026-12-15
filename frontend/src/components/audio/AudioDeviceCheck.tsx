@@ -127,12 +127,12 @@ export function AudioDeviceCheck({
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-hearth-stone bg-white p-5 shadow-card">
-      <div className="flex items-start gap-3 rounded-xl bg-hearth-cream/90 p-3.5 text-sm text-hearth-bark">
-        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-hearth-sage" />
+    <div className="space-y-4 rounded-2xl border border-idam-stone bg-white p-5 shadow-card">
+      <div className="flex items-start gap-3 rounded-xl bg-idam-cream/90 p-3.5 text-sm text-idam-bark">
+        <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-idam-sage" />
         <div>
-          <p className="font-semibold text-hearth-ink">Privacy by Default</p>
-          <p className="text-xs text-hearth-bark/80">
+          <p className="font-semibold text-idam-ink">Privacy by Default</p>
+          <p className="text-xs text-idam-bark/80">
             Your mic and camera never turn on automatically. You always join muted and control
             every walk-up connection.
           </p>
@@ -140,12 +140,12 @@ export function AudioDeviceCheck({
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block space-y-1.5 text-xs font-medium text-hearth-bark">
+        <label className="block space-y-1.5 text-xs font-medium text-idam-bark">
           <span>Microphone</span>
           <select
             value={selectedMicId}
             onChange={(e) => onMicChange(e.target.value)}
-            className="w-full rounded-xl border border-hearth-stone bg-hearth-cream/40 px-3 py-2 text-sm text-hearth-ink focus:border-hearth-ember focus:outline-none"
+            className="w-full rounded-xl border border-idam-stone bg-idam-cream/40 px-3 py-2 text-sm text-idam-ink focus:border-idam-ember focus:outline-none"
           >
             <option value="default">System Default Microphone</option>
             {mics.map((mic, i) => (
@@ -156,12 +156,12 @@ export function AudioDeviceCheck({
           </select>
         </label>
 
-        <label className="block space-y-1.5 text-xs font-medium text-hearth-bark">
+        <label className="block space-y-1.5 text-xs font-medium text-idam-bark">
           <span>Speaker / Headphones</span>
           <select
             value={selectedSpeakerId}
             onChange={(e) => onSpeakerChange(e.target.value)}
-            className="w-full rounded-xl border border-hearth-stone bg-hearth-cream/40 px-3 py-2 text-sm text-hearth-ink focus:border-hearth-ember focus:outline-none"
+            className="w-full rounded-xl border border-idam-stone bg-idam-cream/40 px-3 py-2 text-sm text-idam-ink focus:border-idam-ember focus:outline-none"
           >
             <option value="default">System Default Output</option>
             {speakers.map((spk, i) => (
@@ -179,8 +179,8 @@ export function AudioDeviceCheck({
           onClick={toggleMicTest}
           className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
             testingMic
-              ? 'bg-hearth-rose text-white'
-              : 'bg-hearth-sand text-hearth-ink hover:bg-hearth-stone'
+              ? 'bg-idam-rose text-white'
+              : 'bg-idam-sand text-idam-ink hover:bg-idam-stone'
           }`}
         >
           {testingMic ? <MicOff className="h-4 w-4" /> : <Mic className="h-4 w-4" />}
@@ -190,26 +190,26 @@ export function AudioDeviceCheck({
         <button
           type="button"
           onClick={handlePlayChime}
-          className="inline-flex items-center gap-2 rounded-xl border border-hearth-stone bg-white px-4 py-2 text-sm font-semibold text-hearth-ink transition hover:bg-hearth-cream"
+          className="inline-flex items-center gap-2 rounded-xl border border-idam-stone bg-white px-4 py-2 text-sm font-semibold text-idam-ink transition hover:bg-idam-cream"
         >
-          <Volume2 className="h-4 w-4 text-hearth-ember" />
+          <Volume2 className="h-4 w-4 text-idam-ember" />
           {chimePlayed ? 'Chime Played!' : 'Play Test Chime'}
         </button>
 
         <div className="flex flex-1 items-center gap-2 min-w-[140px]">
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-hearth-sand">
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-idam-sand">
             <div
-              className="h-full rounded-full bg-hearth-sage transition-all duration-75"
+              className="h-full rounded-full bg-idam-sage transition-all duration-75"
               style={{ width: `${Math.round(micLevel * 100)}%` }}
             />
           </div>
-          <span className="w-9 text-right font-mono text-xs text-hearth-bark/70">
+          <span className="w-9 text-right font-mono text-xs text-idam-bark/70">
             {Math.round(micLevel * 100)}%
           </span>
         </div>
       </div>
 
-      {micError && <p className="text-xs text-hearth-amber font-medium">{micError}</p>}
+      {micError && <p className="text-xs text-idam-amber font-medium">{micError}</p>}
     </div>
   );
 }

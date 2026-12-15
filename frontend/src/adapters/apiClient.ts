@@ -1,9 +1,9 @@
 'use client';
 
-import type { FloorplanLayout, PinnedLink, PostItNote, RoomArtifact, UserRole } from '@hearth/shared';
+import type { FloorplanLayout, PinnedLink, PostItNote, RoomArtifact, UserRole } from '@idam/shared';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? '';
-const TOKEN_STORAGE_KEY = 'hearth-session-jwt-v1';
+const TOKEN_STORAGE_KEY = 'idam-session-jwt-v1';
 
 export function getStoredAuthToken(): string | null {
   if (typeof window === 'undefined') return null;
@@ -35,7 +35,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T | nul
   }
 }
 
-export const hearthApi = {
+export const idamApi = {
   isConfigured: () => Boolean(API_BASE),
 
   async loginMagicLink(email: string, name?: string) {

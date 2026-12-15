@@ -14,7 +14,7 @@ import type {
   AnnotationStroke,
   Point,
   StickyPointer,
-} from '@hearth/shared';
+} from '@idam/shared';
 
 interface ScreenAnnotationStageProps {
   userName: string;
@@ -253,15 +253,15 @@ export function ScreenAnnotationStage({
   return (
     <div className="flex h-full flex-col gap-3">
       {/* Annotation Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-hearth-stone bg-white px-4 py-2.5 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-idam-stone bg-white px-4 py-2.5 shadow-card">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setTool('LASER')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               tool === 'LASER'
-                ? 'bg-hearth-ember text-white'
-                : 'bg-hearth-cream text-hearth-bark hover:bg-hearth-sand'
+                ? 'bg-idam-ember text-white'
+                : 'bg-idam-cream text-idam-bark hover:bg-idam-sand'
             }`}
           >
             <Sparkles className="h-3.5 w-3.5" />
@@ -273,8 +273,8 @@ export function ScreenAnnotationStage({
             onClick={() => setTool('STICKY')}
             className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
               tool === 'STICKY'
-                ? 'bg-hearth-ink text-white'
-                : 'bg-hearth-cream text-hearth-bark hover:bg-hearth-sand'
+                ? 'bg-idam-ink text-white'
+                : 'bg-idam-cream text-idam-bark hover:bg-idam-sand'
             }`}
           >
             <MapPin className="h-3.5 w-3.5" />
@@ -288,7 +288,7 @@ export function ScreenAnnotationStage({
               value={stickyLabel}
               onChange={(e) => setStickyLabel(e.target.value)}
               placeholder="Pointer note..."
-              className="w-40 rounded-xl border border-hearth-stone px-2.5 py-1 text-xs text-hearth-ink focus:border-hearth-ember focus:outline-none"
+              className="w-40 rounded-xl border border-idam-stone px-2.5 py-1 text-xs text-idam-ink focus:border-idam-ember focus:outline-none"
             />
           )}
 
@@ -298,7 +298,7 @@ export function ScreenAnnotationStage({
               strokesRef.current = [];
               stickiesRef.current = [];
             }}
-            className="inline-flex items-center gap-1 rounded-xl border border-hearth-stone px-2.5 py-1.5 text-xs font-semibold text-hearth-bark hover:bg-hearth-cream"
+            className="inline-flex items-center gap-1 rounded-xl border border-idam-stone px-2.5 py-1.5 text-xs font-semibold text-idam-bark hover:bg-idam-cream"
           >
             <Eraser className="h-3.5 w-3.5" />
             Clear
@@ -310,7 +310,7 @@ export function ScreenAnnotationStage({
             <button
               type="button"
               onClick={stopScreenShare}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-hearth-rose px-3 py-1.5 text-xs font-semibold text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-idam-rose px-3 py-1.5 text-xs font-semibold text-white"
             >
               <Square className="h-3.5 w-3.5" />
               Stop Screen Share
@@ -319,7 +319,7 @@ export function ScreenAnnotationStage({
             <button
               type="button"
               onClick={startRealScreenShare}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-hearth-sky px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-idam-sky px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
             >
               <MonitorUp className="h-3.5 w-3.5" />
               Share Your Screen
@@ -329,13 +329,13 @@ export function ScreenAnnotationStage({
       </div>
 
       {screenError && (
-        <p className="rounded-xl bg-hearth-amber/15 px-3 py-1.5 text-xs font-medium text-hearth-bark">
+        <p className="rounded-xl bg-idam-amber/15 px-3 py-1.5 text-xs font-medium text-idam-bark">
           {screenError}
         </p>
       )}
 
       {/* Video Stream + Synchronized Normalized Canvas Overlay */}
-      <div className="relative flex-1 overflow-hidden rounded-2xl border border-hearth-stone bg-[#1a1613] shadow-dock">
+      <div className="relative flex-1 overflow-hidden rounded-2xl border border-idam-stone bg-[#1a1613] shadow-dock">
         {liveStreamActive ? (
           <video
             ref={videoRef}
@@ -349,7 +349,7 @@ export function ScreenAnnotationStage({
           <div className="flex h-full w-full flex-col justify-between p-6 text-white/90">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div className="flex items-center gap-2 text-xs font-semibold">
-                <MonitorPlay className="h-4 w-4 text-hearth-amber" />
+                <MonitorPlay className="h-4 w-4 text-idam-amber" />
                 <span>Demo Screen Stream — spatial-audio.ts &amp; Q3 Prototype</span>
               </div>
               <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
@@ -374,20 +374,20 @@ export function ScreenAnnotationStage({
 
               <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-br from-[#2a211b] to-[#1d1713] p-4">
                 <div>
-                  <p className="text-xs font-bold text-hearth-amber">Figma Frame — Huddle Mat</p>
+                  <p className="text-xs font-bold text-idam-amber">Figma Frame — Huddle Mat</p>
                   <p className="mt-1 text-xs text-white/70">
                     Drag your cursor across this view to draw fading laser strokes, or switch to
                     Sticky Pointer to drop an 8-second pin.
                   </p>
                 </div>
                 <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="h-16 rounded-lg bg-hearth-ember/30 p-2 text-[10px]">
+                  <div className="h-16 rounded-lg bg-idam-ember/30 p-2 text-[10px]">
                     Open Floor
                   </div>
-                  <div className="h-16 rounded-lg bg-hearth-sage/30 p-2 text-[10px]">
+                  <div className="h-16 rounded-lg bg-idam-sage/30 p-2 text-[10px]">
                     Huddle Bubble
                   </div>
-                  <div className="h-16 rounded-lg bg-hearth-sky/30 p-2 text-[10px]">
+                  <div className="h-16 rounded-lg bg-idam-sky/30 p-2 text-[10px]">
                     Glass Room
                   </div>
                 </div>

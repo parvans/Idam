@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
-import type { UserRole } from '@hearth/shared';
+import type { UserRole } from '@idam/shared';
 
-export interface HearthJwtPayload {
+export interface IdamJwtPayload {
   sub: string;
   name: string;
   email?: string;
@@ -13,7 +13,7 @@ export interface HearthJwtPayload {
 }
 
 const getSecret = () =>
-  process.env.JWT_SECRET ?? 'hearth-dev-super-secret-change-in-prod';
+  process.env.JWT_SECRET ?? 'idam-dev-super-secret-change-in-prod';
 
 function base64UrlEncode(input: Buffer | string): string {
   return Buffer.from(input)
@@ -29,12 +29,12 @@ function base64UrlDecode(input: string): string {
   return Buffer.from(padded + '='.repeat(padLen), 'base64').toString('utf8');
 }
 
-export function signHearthToken(
-  claims: Omit<HearthJwtPayload, 'iat' | 'exp'>,
+export function signIdamToken(
+  claims: Omit<IdamJwtPayload, 'iat' | 'exp'>,
   ttlSeconds = 60 * 60 * 24 * 7
 ): string {
   const now = Math.floor(Date.now() / 1000);
-  const payload: HearthJwtPayload = {
+  const payload: IdamJwtPayload = {
     ...claims,
     iat: now,
     exp: now + ttlSeconds,
@@ -49,7 +49,7 @@ export function signHearthToken(
   return `${data}.${base64UrlEncode(sig)}`;
 }
 
-export function verifyHearthToken(token: string): HearthJwtPayload | null {
+export function verifyIdamToken(token: string): IdamJwtPayload | null {
   try {
     const parts = token.split('.');
     if (parts.length !== 3) return null;
@@ -63,7 +63,7 @@ export function verifyHearthToken(token: string): HearthJwtPayload | null {
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
       return null;
     }
-    const parsed = JSON.parse(base64UrlDecode(payloadB64)) as HearthJwtPayload;
+    const parsed = JSON.parse(base64UrlDecode(payloadB64)) as IdamJwtPayload;
     if (parsed.exp < Math.floor(Date.now() / 1000)) {
       return null;
     }

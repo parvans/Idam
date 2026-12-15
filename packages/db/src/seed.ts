@@ -2,7 +2,7 @@ import {
   DEFAULT_OFFICE_LAYOUT,
   INITIAL_POST_ITS,
   INITIAL_ROOM_ARTIFACTS,
-} from '@hearth/shared';
+} from '@idam/shared';
 import { createDbClient } from './client';
 import {
   deskPostIts,
@@ -23,17 +23,17 @@ export async function seedDatabase(connectionString: string) {
       .values([
         {
           id: 'local-user',
-          email: 'alex@hearth.studio',
+          email: 'alex@idam.studio',
           name: 'Alex Morgan',
           title: 'Product Engineer',
           avatarColor: '#e0643b',
           preferredDeskState: 'OPEN_DOOR',
           trinkets: ['lamp', 'duck'],
-          statusQuote: 'Building Hearth',
+          statusQuote: 'Building Idam',
         },
         {
           id: 'bot-leo',
-          email: 'leo@hearth.studio',
+          email: 'leo@idam.studio',
           name: 'Leo Rivera',
           title: 'Product Design Lead',
           avatarColor: '#d97706',
@@ -47,9 +47,9 @@ export async function seedDatabase(connectionString: string) {
     await db
       .insert(workspaces)
       .values({
-        id: 'ws-hearth-hq',
-        slug: 'hearth-hq',
-        name: 'Hearth Studio HQ',
+        id: 'ws-idam-hq',
+        slug: 'idam-hq',
+        name: 'Idam Studio HQ',
         ownerId: 'local-user',
       })
       .onConflictDoNothing();
@@ -59,13 +59,13 @@ export async function seedDatabase(connectionString: string) {
       .values([
         {
           id: 'wm-local',
-          workspaceId: 'ws-hearth-hq',
+          workspaceId: 'ws-idam-hq',
           userId: 'local-user',
           role: 'OWNER',
         },
         {
           id: 'wm-leo',
-          workspaceId: 'ws-hearth-hq',
+          workspaceId: 'ws-idam-hq',
           userId: 'bot-leo',
           role: 'OWNER',
         },
@@ -76,7 +76,7 @@ export async function seedDatabase(connectionString: string) {
       .insert(floorplanLayouts)
       .values({
         id: DEFAULT_OFFICE_LAYOUT.id,
-        workspaceId: 'ws-hearth-hq',
+        workspaceId: 'ws-idam-hq',
         layoutJson: DEFAULT_OFFICE_LAYOUT,
       })
       .onConflictDoNothing();
@@ -86,7 +86,7 @@ export async function seedDatabase(connectionString: string) {
         .insert(deskPostIts)
         .values({
           id: note.id,
-          workspaceId: 'ws-hearth-hq',
+          workspaceId: 'ws-idam-hq',
           deskId: note.deskId,
           recipientId: note.recipientId,
           authorId: note.authorId,
@@ -102,7 +102,7 @@ export async function seedDatabase(connectionString: string) {
         .insert(roomArtifacts)
         .values({
           id: `art-${artifact.roomId}`,
-          workspaceId: 'ws-hearth-hq',
+          workspaceId: 'ws-idam-hq',
           roomId: artifact.roomId,
           roomName: artifact.roomName,
           scratchpad: artifact.scratchpad,
@@ -115,7 +115,7 @@ export async function seedDatabase(connectionString: string) {
           .insert(roomRecaps)
           .values({
             id: recap.id,
-            workspaceId: 'ws-hearth-hq',
+            workspaceId: 'ws-idam-hq',
             roomId: recap.roomId,
             participants: recap.participants,
             bullets: recap.bullets,
@@ -130,7 +130,7 @@ export async function seedDatabase(connectionString: string) {
       .values({
         id: 'invite-demo-1',
         token: 'design-critique-2026',
-        workspaceId: 'ws-hearth-hq',
+        workspaceId: 'ws-idam-hq',
         roomId: 'room-design-studio',
         roomName: 'Design Studio',
         createdById: 'local-user',
@@ -145,9 +145,9 @@ export async function seedDatabase(connectionString: string) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const url =
     process.env.DATABASE_URL ??
-    'postgresql://hearth:hearth_dev_password@localhost:5432/hearth';
+    'postgresql://idam:idam_dev_password@localhost:5432/idam';
   seedDatabase(url)
-    .then(() => console.log('Hearth database seeded successfully.'))
+    .then(() => console.log('Idam database seeded successfully.'))
     .catch((err) => {
       console.error('Failed to seed database:', err);
       process.exit(1);

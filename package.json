@@ -1,14 +1,14 @@
 {
-  "name": "hearth-monorepo",
+  "name": "idam-monorepo",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@12.16.1",
   "scripts": {
-    "dev:frontend": "pnpm --filter @hearth/frontend dev",
-    "dev:backend": "pnpm --filter @hearth/backend dev",
+    "dev:frontend": "pnpm --filter @idam/frontend dev",
+    "dev:backend": "pnpm --filter @idam/backend dev",
     "build": "pnpm -r build",
-    "build:frontend": "pnpm --filter @hearth/shared build && pnpm --filter @hearth/frontend build",
-    "build:backend": "pnpm --filter @hearth/shared build && pnpm --filter @hearth/db build && pnpm --filter @hearth/backend build",
+    "build:frontend": "pnpm --filter @idam/shared build && pnpm --filter @idam/frontend build",
+    "build:backend": "pnpm --filter @idam/shared build && pnpm --filter @idam/db build && pnpm --filter @idam/backend build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "lint": "pnpm -r lint"

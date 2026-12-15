@@ -8,6 +8,6 @@ export function createDbClient(connectionString: string) {
   return { db, pool };
 }
 
-export type HearthDbClient = ReturnType<typeof createDbClient>;
-export type HearthDb = HearthDbClient['db'];
-export type HearthPool = HearthDbClient['pool'];
+export type IdamDbClient = ReturnType<typeof createDbClient>;
+export type IdamDb = IdamDbClient['db'];
+export type IdamPool = IdamDbClient['pool'];

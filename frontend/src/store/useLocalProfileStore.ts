@@ -2,7 +2,7 @@
 
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { DeskState } from '@hearth/shared';
+import type { DeskState } from '@idam/shared';
 
 export interface LocalProfileState {
   id: string;
@@ -26,13 +26,13 @@ export interface LocalProfileState {
 const DEFAULT_PROFILE = {
   id: 'local-user',
   name: 'Alex Morgan',
-  email: 'alex@hearth.studio',
+  email: 'alex@idam.studio',
   title: 'Product Engineer',
   avatarColor: '#e0643b',
   deskState: 'OPEN_DOOR' as DeskState,
-  activityPointer: 'Exploring Hearth spatial floorplan',
+  activityPointer: 'Exploring Idam spatial floorplan',
   trinkets: ['lamp', 'duck'],
-  statusQuote: 'Building Hearth',
+  statusQuote: 'Building Idam',
   preferredMicId: 'default',
   preferredSpeakerId: 'default',
   isAuthenticated: false,
@@ -58,7 +58,7 @@ export const useLocalProfileStore = create<LocalProfileState>()(
       resetDemo: () => set(DEFAULT_PROFILE),
     }),
     {
-      name: 'hearth-local-profile-v1',
+      name: 'idam-local-profile-v1',
     }
   )
 );

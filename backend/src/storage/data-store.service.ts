@@ -9,7 +9,7 @@ import {
   type PostItNote,
   type RoomArtifact,
   type UserRole,
-} from '@hearth/shared';
+} from '@idam/shared';
 import {
   and,
   createDbClient,
@@ -23,9 +23,9 @@ import {
   users,
   workspaceMembers,
   workspaces,
-  type HearthDb,
-  type HearthPool,
-} from '@hearth/db';
+  type IdamDb,
+  type IdamPool,
+} from '@idam/db';
 
 export interface WorkspaceMemberRecord {
   userId: string;
@@ -47,22 +47,22 @@ export interface GuestInviteRecord {
 
 @Injectable()
 export class DataStoreService implements OnModuleInit, OnModuleDestroy {
-  private db: HearthDb | null = null;
-  private pool: HearthPool | null = null;
+  private db: IdamDb | null = null;
+  private pool: IdamPool | null = null;
   private storageMode: 'postgres' | 'memory' = 'memory';
 
   // In-memory repository seeded from shared presets (used when DATABASE_URL is absent or in unit tests)
   private memLayouts = new Map<string, FloorplanLayout>([
-    ['hearth-hq', structuredClone(DEFAULT_OFFICE_LAYOUT)],
+    ['idam-hq', structuredClone(DEFAULT_OFFICE_LAYOUT)],
   ]);
   private memMembers = new Map<string, WorkspaceMemberRecord[]>([
     [
-      'hearth-hq',
+      'idam-hq',
       [
         {
           userId: 'local-user',
           name: 'Alex Morgan',
-          email: 'alex@hearth.studio',
+          email: 'alex@idam.studio',
           title: 'Product Engineer',
           avatarColor: '#e0643b',
           role: 'OWNER',
@@ -70,7 +70,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
         ...INITIAL_SIMULATED_MEMBERS.map((m) => ({
           userId: m.id,
           name: m.name,
-          email: `${m.id}@hearth.studio`,
+          email: `${m.id}@idam.studio`,
           title: m.title,
           avatarColor: m.avatarColor,
           role: (m.role === 'GUEST' ? 'MEMBER' : m.role) as Exclude<UserRole, 'GUEST'>,
@@ -79,18 +79,18 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
     ],
   ]);
   private memPostIts = new Map<string, PostItNote[]>([
-    ['hearth-hq', structuredClone(INITIAL_POST_ITS)],
+    ['idam-hq', structuredClone(INITIAL_POST_ITS)],
   ]);
   private memArtifacts = new Map<string, Record<string, RoomArtifact>>([
-    ['hearth-hq', structuredClone(INITIAL_ROOM_ARTIFACTS)],
+    ['idam-hq', structuredClone(INITIAL_ROOM_ARTIFACTS)],
   ]);
   private memInvites = new Map<string, GuestInviteRecord>([
     [
       'design-critique-2026',
       {
         token: 'design-critique-2026',
-        workspaceSlug: 'hearth-hq',
-        workspaceName: 'Hearth Studio HQ',
+        workspaceSlug: 'idam-hq',
+        workspaceName: 'Idam Studio HQ',
         roomId: 'room-design-studio',
         roomName: 'Design Studio',
         expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString(),
@@ -124,8 +124,8 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
 
   public async upsertUser(email: string, name?: string): Promise<WorkspaceMemberRecord> {
     const normalizedEmail = email.trim().toLowerCase();
-    const displayName = name?.trim() || normalizedEmail.split('@')[0] || 'Hearth Member';
-    const members = this.memMembers.get('hearth-hq') ?? [];
+    const displayName = name?.trim() || normalizedEmail.split('@')[0] || 'Idam Member';
+    const members = this.memMembers.get('idam-hq') ?? [];
     const existing = members.find((m) => m.email.toLowerCase() === normalizedEmail);
     if (existing) return existing;
 
@@ -153,7 +153,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
         const [ws] = await this.db
           .select()
           .from(workspaces)
-          .where(eq(workspaces.slug, 'hearth-hq'))
+          .where(eq(workspaces.slug, 'idam-hq'))
           .limit(1);
         if (ws) {
           await this.db
@@ -171,7 +171,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
       }
     }
 
-    this.memMembers.set('hearth-hq', [...members, created]);
+    this.memMembers.set('idam-hq', [...members, created]);
     return created;
   }
 
@@ -232,7 +232,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
       slug,
       name: layout.name,
       layout,
-      members: this.memMembers.get(slug) ?? this.memMembers.get('hearth-hq')!,
+      members: this.memMembers.get(slug) ?? this.memMembers.get('idam-hq')!,
       postIts: this.memPostIts.get(slug) ?? [],
     };
   }
@@ -279,7 +279,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
       }
     }
 
-    const members = this.memMembers.get(slug) ?? this.memMembers.get('hearth-hq') ?? [];
+    const members = this.memMembers.get(slug) ?? this.memMembers.get('idam-hq') ?? [];
     let updated: WorkspaceMemberRecord | null = null;
     const next = members.map((m) => {
       if (m.userId === userId) {
@@ -509,8 +509,8 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
           .limit(1);
         return {
           token: inv.token,
-          workspaceSlug: ws?.slug ?? 'hearth-hq',
-          workspaceName: ws?.name ?? 'Hearth Studio HQ',
+          workspaceSlug: ws?.slug ?? 'idam-hq',
+          workspaceName: ws?.name ?? 'Idam Studio HQ',
           roomId: inv.roomId,
           roomName: inv.roomName,
           expiresAt: inv.expiresAt.toISOString(),

@@ -9,7 +9,7 @@ import {
   StickyNote,
   X,
 } from 'lucide-react';
-import { DESK_STATE_META, computeMemberAudioState } from '@hearth/shared';
+import { DESK_STATE_META, computeMemberAudioState } from '@idam/shared';
 import type { SpatialAudioClient } from '@/audio/SpatialAudioClient';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
@@ -66,9 +66,9 @@ export function KnockAndTapOverlay({
     <>
       {/* 15s Push-to-Talk Shoulder Tap Walkie-Talkie HUD */}
       {shoulderTap?.active && (
-        <div className="fixed left-1/2 top-20 z-40 w-80 -translate-x-1/2 rounded-2xl border border-hearth-ember bg-hearth-ink px-4 py-3 text-white shadow-dock">
+        <div className="fixed left-1/2 top-20 z-40 w-80 -translate-x-1/2 rounded-2xl border border-idam-ember bg-idam-ink px-4 py-3 text-white shadow-dock">
           <div className="flex items-center justify-between text-xs font-semibold">
-            <span className="inline-flex items-center gap-2 text-hearth-amber">
+            <span className="inline-flex items-center gap-2 text-idam-amber">
               <Radio className="h-4 w-4 animate-pulse" />
               Shoulder Tap → {shoulderTap.targetUserName}
             </span>
@@ -76,7 +76,7 @@ export function KnockAndTapOverlay({
           </div>
           <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/15">
             <div
-              className="h-full bg-hearth-ember transition-all duration-100"
+              className="h-full bg-idam-ember transition-all duration-100"
               style={{ width: `${(tapRemainingSec / 15) * 100}%` }}
             />
           </div>
@@ -93,7 +93,7 @@ export function KnockAndTapOverlay({
           {incomingKnocks.map((knock) => (
             <div
               key={knock.id}
-              className="rounded-2xl border border-hearth-stone bg-white/95 p-4 shadow-dock backdrop-blur"
+              className="rounded-2xl border border-idam-stone bg-white/95 p-4 shadow-dock backdrop-blur"
             >
               <div className="flex items-center gap-3">
                 <div
@@ -103,10 +103,10 @@ export function KnockAndTapOverlay({
                   👋
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-bold text-hearth-ink">
+                  <p className="truncate text-sm font-bold text-idam-ink">
                     {knock.fromUserName} knocked gently
                   </p>
-                  <p className="text-xs text-hearth-bark/75">
+                  <p className="text-xs text-idam-bark/75">
                     Wants a quick walk-up audio chat
                   </p>
                 </div>
@@ -116,14 +116,14 @@ export function KnockAndTapOverlay({
                 <button
                   type="button"
                   onClick={() => replyToKnock(knock.id, 'ACCEPT')}
-                  className="flex-1 rounded-xl bg-hearth-sage px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-95"
+                  className="flex-1 rounded-xl bg-idam-sage px-3 py-1.5 text-xs font-semibold text-white transition hover:opacity-95"
                 >
                   Accept (Opens Audio)
                 </button>
                 <button
                   type="button"
                   onClick={() => replyToKnock(knock.id, 'FIVE_MINS')}
-                  className="flex-1 rounded-xl border border-hearth-stone bg-hearth-cream px-3 py-1.5 text-xs font-semibold text-hearth-ink transition hover:bg-hearth-sand"
+                  className="flex-1 rounded-xl border border-idam-stone bg-idam-cream px-3 py-1.5 text-xs font-semibold text-idam-ink transition hover:bg-idam-sand"
                 >
                   Give me 5 mins
                 </button>
@@ -135,14 +135,14 @@ export function KnockAndTapOverlay({
 
       {/* Status Toast Banner */}
       {statusToast && (
-        <div className="fixed left-1/2 top-20 z-30 -translate-x-1/2 rounded-full border border-hearth-stone bg-white/95 px-4 py-2 text-xs font-semibold text-hearth-ink shadow-card backdrop-blur">
+        <div className="fixed left-1/2 top-20 z-30 -translate-x-1/2 rounded-full border border-idam-stone bg-white/95 px-4 py-2 text-xs font-semibold text-idam-ink shadow-card backdrop-blur">
           {statusToast}
         </div>
       )}
 
       {/* Contextual Peer Action Card */}
       {selectedPeer && (
-        <div className="fixed bottom-24 left-5 z-30 w-80 rounded-2xl border border-hearth-stone bg-white/95 p-4 shadow-dock backdrop-blur">
+        <div className="fixed bottom-24 left-5 z-30 w-80 rounded-2xl border border-idam-stone bg-white/95 p-4 shadow-dock backdrop-blur">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-3">
               <div
@@ -152,14 +152,14 @@ export function KnockAndTapOverlay({
                 {selectedPeer.initials}
               </div>
               <div>
-                <p className="text-sm font-bold text-hearth-ink">{selectedPeer.name}</p>
-                <p className="text-xs text-hearth-bark/75">{selectedPeer.title}</p>
+                <p className="text-sm font-bold text-idam-ink">{selectedPeer.name}</p>
+                <p className="text-xs text-idam-bark/75">{selectedPeer.title}</p>
               </div>
             </div>
             <button
               type="button"
               onClick={() => selectPeer(null)}
-              className="rounded-lg p-1 text-hearth-bark/60 hover:bg-hearth-sand"
+              className="rounded-lg p-1 text-idam-bark/60 hover:bg-idam-sand"
               aria-label="Close teammate card"
             >
               <X className="h-4 w-4" />
@@ -167,7 +167,7 @@ export function KnockAndTapOverlay({
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-hearth-sand px-2.5 py-0.5 font-semibold text-hearth-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-idam-sand px-2.5 py-0.5 font-semibold text-idam-ink">
               <span
                 className="h-2 w-2 rounded-full"
                 style={{ backgroundColor: DESK_STATE_META[selectedPeer.deskState].color }}
@@ -175,7 +175,7 @@ export function KnockAndTapOverlay({
               {DESK_STATE_META[selectedPeer.deskState].label}
             </span>
             {selectedAudio && (
-              <span className="rounded-full bg-hearth-cream px-2.5 py-0.5 font-mono text-hearth-bark">
+              <span className="rounded-full bg-idam-cream px-2.5 py-0.5 font-mono text-idam-bark">
                 {selectedAudio.reason === 'ISOLATED'
                   ? 'Room Isolated'
                   : `Audio ${Math.round(selectedAudio.gain * 100)}%`}
@@ -184,14 +184,14 @@ export function KnockAndTapOverlay({
           </div>
 
           {selectedPeer.activityPointer && (
-            <p className="mt-2 text-xs text-hearth-bark/85">
+            <p className="mt-2 text-xs text-idam-bark/85">
               Activity: <span className="font-medium">{selectedPeer.activityPointer}</span>
             </p>
           )}
 
           {selectedPeer.dndShield?.active && (
-            <div className="mt-2 flex items-center gap-1.5 rounded-xl bg-hearth-amber/15 px-2.5 py-1.5 text-[11px] font-medium text-hearth-bark">
-              <ShieldAlert className="h-3.5 w-3.5 text-hearth-amber" />
+            <div className="mt-2 flex items-center gap-1.5 rounded-xl bg-idam-amber/15 px-2.5 py-1.5 text-[11px] font-medium text-idam-bark">
+              <ShieldAlert className="h-3.5 w-3.5 text-idam-amber" />
               DND Shield: {selectedPeer.dndShield.eventTitle} (until{' '}
               {selectedPeer.dndShield.untilIso})
             </div>
@@ -204,7 +204,7 @@ export function KnockAndTapOverlay({
                 setWalkTarget({ x: selectedPeer.x - 56, y: selectedPeer.y });
                 selectPeer(null);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-hearth-ink px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-idam-ink px-3 py-2 text-xs font-semibold text-white hover:opacity-90"
             >
               <Footprints className="h-3.5 w-3.5" />
               Walk Over
@@ -216,7 +216,7 @@ export function KnockAndTapOverlay({
                 audioClientRef.current?.playGentleKnockChime();
                 sendKnock(selectedPeer.id);
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-hearth-ember px-3 py-2 text-xs font-semibold text-white hover:opacity-95"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-idam-ember px-3 py-2 text-xs font-semibold text-white hover:opacity-95"
             >
               <Hand className="h-3.5 w-3.5" />
               Gentle Knock
@@ -233,17 +233,17 @@ export function KnockAndTapOverlay({
               onMouseLeave={() => {
                 if (shoulderTap?.active) stopShoulderTap();
               }}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-hearth-stone bg-hearth-cream px-3 py-2 text-xs font-semibold text-hearth-ink hover:bg-hearth-sand"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-idam-stone bg-idam-cream px-3 py-2 text-xs font-semibold text-idam-ink hover:bg-idam-sand"
               title="Hold to transmit up to 15s (or hold Alt+T)"
             >
-              <Radio className="h-3.5 w-3.5 text-hearth-ember" />
+              <Radio className="h-3.5 w-3.5 text-idam-ember" />
               Hold Tap (Alt+T)
             </button>
 
             <button
               type="button"
               onClick={() => sendHighFive(selectedPeer.id)}
-              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-hearth-stone bg-white px-3 py-2 text-xs font-semibold text-hearth-ink hover:bg-hearth-cream"
+              className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-idam-stone bg-white px-3 py-2 text-xs font-semibold text-idam-ink hover:bg-idam-cream"
             >
               🙌 High-Five
             </button>
@@ -252,9 +252,9 @@ export function KnockAndTapOverlay({
           <button
             type="button"
             onClick={() => onOpenPostItForPeer(selectedPeer.id)}
-            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-hearth-stone py-1.5 text-xs font-medium text-hearth-bark hover:bg-hearth-cream"
+            className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-xl border border-dashed border-idam-stone py-1.5 text-xs font-medium text-idam-bark hover:bg-idam-cream"
           >
-            <StickyNote className="h-3.5 w-3.5 text-hearth-amber" />
+            <StickyNote className="h-3.5 w-3.5 text-idam-amber" />
             Stick Post-It on {selectedPeer.name.split(' ')[0]}&apos;s Desk
           </button>
         </div>

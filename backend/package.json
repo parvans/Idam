@@ -1,5 +1,5 @@
 {
-  "name": "@hearth/backend",
+  "name": "@idam/backend",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@hearth/db": "workspace:*",
-    "@hearth/shared": "workspace:*",
+    "@idam/db": "workspace:*",
+    "@idam/shared": "workspace:*",
     "@nestjs/common": "^11.0.10",
     "@nestjs/core": "^11.0.10",
     "@nestjs/platform-express": "^11.0.10",

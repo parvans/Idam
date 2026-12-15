@@ -1,4 +1,4 @@
-import { clamp, type Point } from '@hearth/shared';
+import { clamp, type Point } from '@idam/shared';
 
 export class Camera {
   public x: number;

@@ -15,7 +15,7 @@ class HealthController {
   check() {
     return {
       ok: true,
-      service: 'hearth-api',
+      service: 'idam-api',
       storageMode: this.store.getStorageMode(),
     };
   }

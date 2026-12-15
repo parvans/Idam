@@ -15,7 +15,7 @@ vi.mock('next/link', () => ({
 }));
 
 vi.mock('next/navigation', () => ({
-  useParams: () => ({ slug: 'hearth-hq', roomId: 'room-design-studio' }),
+  useParams: () => ({ slug: 'idam-hq', roomId: 'room-design-studio' }),
   useSearchParams: () => mockSearch,
 }));
 
@@ -46,7 +46,7 @@ describe('Phase 3 Collaboration Room & Settings UI', () => {
       target: { value: 'Architecture Spec' },
     });
     fireEvent.change(screen.getByPlaceholderText('https://...'), {
-      target: { value: 'https://hearth.dev/spec' },
+      target: { value: 'https://idam.dev/spec' },
     });
     fireEvent.click(screen.getByRole('button', { name: /pin/i }));
     expect(screen.getByText('Architecture Spec')).toBeTruthy();

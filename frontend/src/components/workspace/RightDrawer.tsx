@@ -18,7 +18,7 @@ import {
   AMBIENT_SOUNDSCAPES,
   DESK_STATE_META,
   computeMemberAudioState,
-} from '@hearth/shared';
+} from '@idam/shared';
 import type { SpatialAudioClient } from '@/audio/SpatialAudioClient';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
@@ -57,22 +57,22 @@ export function RightDrawer({
   const meetingRooms = layout.zones.filter((z) => z.type === 'MEETING_ROOM');
 
   return (
-    <aside className="fixed bottom-24 right-5 top-20 z-30 flex w-80 flex-col overflow-hidden rounded-3xl border border-hearth-stone bg-white/95 shadow-dock backdrop-blur">
+    <aside className="fixed bottom-24 right-5 top-20 z-30 flex w-80 flex-col overflow-hidden rounded-3xl border border-idam-stone bg-white/95 shadow-dock backdrop-blur">
       {/* Header & Tabs */}
-      <div className="border-b border-hearth-stone/70 px-4 pt-3.5 pb-2">
+      <div className="border-b border-idam-stone/70 px-4 pt-3.5 pb-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold text-hearth-ink">Studio Panel</h2>
+          <h2 className="text-sm font-bold text-idam-ink">Studio Panel</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-1 text-hearth-bark/60 hover:bg-hearth-sand"
+            className="rounded-lg p-1 text-idam-bark/60 hover:bg-idam-sand"
             aria-label="Close drawer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl bg-hearth-cream p-1 text-[11px] font-semibold">
+        <div className="mt-2.5 grid grid-cols-4 gap-1 rounded-xl bg-idam-cream p-1 text-[11px] font-semibold">
           {(
             [
               ['PEOPLE', 'People'],
@@ -86,7 +86,7 @@ export function RightDrawer({
               type="button"
               onClick={() => setTab(key)}
               className={`rounded-lg py-1.5 transition ${
-                tab === key ? 'bg-white text-hearth-ink shadow-sm' : 'text-hearth-bark/75'
+                tab === key ? 'bg-white text-idam-ink shadow-sm' : 'text-idam-bark/75'
               }`}
             >
               {label}
@@ -100,7 +100,7 @@ export function RightDrawer({
         {tab === 'PEOPLE' && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs font-semibold text-hearth-bark/70">
+              <p className="text-xs font-semibold text-idam-bark/70">
                 Active Teammates ({peers.length + 1})
               </p>
               <button
@@ -109,7 +109,7 @@ export function RightDrawer({
                   audioClientRef.current?.playGentleKnockChime();
                   simulateIncomingKnock();
                 }}
-                className="rounded-lg bg-hearth-sand px-2.5 py-1 text-[11px] font-semibold text-hearth-ink hover:bg-hearth-stone"
+                className="rounded-lg bg-idam-sand px-2.5 py-1 text-[11px] font-semibold text-idam-ink hover:bg-idam-stone"
               >
                 Simulate Knock
               </button>
@@ -121,7 +121,7 @@ export function RightDrawer({
               return (
                 <div
                   key={peer.id}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-hearth-stone/70 bg-hearth-cream/40 p-2.5"
+                  className="flex items-center justify-between gap-2 rounded-2xl border border-idam-stone/70 bg-idam-cream/40 p-2.5"
                 >
                   <div className="flex min-w-0 items-center gap-2.5">
                     <div
@@ -135,8 +135,8 @@ export function RightDrawer({
                       />
                     </div>
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-bold text-hearth-ink">{peer.name}</p>
-                      <p className="truncate text-[11px] text-hearth-bark/75">
+                      <p className="truncate text-xs font-bold text-idam-ink">{peer.name}</p>
+                      <p className="truncate text-[11px] text-idam-bark/75">
                         {meta.shortLabel} •{' '}
                         {audio.reason === 'ISOLATED'
                           ? 'In room'
@@ -148,10 +148,10 @@ export function RightDrawer({
                   <button
                     type="button"
                     onClick={() => setWalkTarget({ x: peer.x - 56, y: peer.y })}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-semibold text-hearth-ink shadow-sm hover:bg-hearth-sand"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-white px-2.5 py-1.5 text-[11px] font-semibold text-idam-ink shadow-sm hover:bg-idam-sand"
                     title="Walk over to teammate"
                   >
-                    <Footprints className="h-3 w-3 text-hearth-ember" />
+                    <Footprints className="h-3 w-3 text-idam-ember" />
                     Walk
                   </button>
                 </div>
@@ -162,7 +162,7 @@ export function RightDrawer({
 
         {tab === 'ROOMS' && (
           <div className="space-y-3">
-            <p className="text-xs font-semibold text-hearth-bark/70">
+            <p className="text-xs font-semibold text-idam-bark/70">
               Persistent Project Rooms
             </p>
             {meetingRooms.map((room) => {
@@ -173,12 +173,12 @@ export function RightDrawer({
               return (
                 <div
                   key={room.id}
-                  className="space-y-2.5 rounded-2xl border border-hearth-stone bg-hearth-cream/50 p-3.5"
+                  className="space-y-2.5 rounded-2xl border border-idam-stone bg-idam-cream/50 p-3.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs font-bold text-hearth-ink">{room.name}</p>
-                      <p className="text-[11px] text-hearth-bark/75">
+                      <p className="text-xs font-bold text-idam-ink">{room.name}</p>
+                      <p className="text-[11px] text-idam-bark/75">
                         {occupants.length} inside • Audio Isolated
                       </p>
                     </div>
@@ -187,19 +187,19 @@ export function RightDrawer({
                       onClick={() =>
                         setWalkTarget({ x: room.x + 120, y: room.y + room.height / 2 })
                       }
-                      className="rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-hearth-bark shadow-sm hover:bg-hearth-sand"
+                      className="rounded-lg bg-white px-2 py-1 text-[11px] font-semibold text-idam-bark shadow-sm hover:bg-idam-sand"
                     >
                       Walk In
                     </button>
                   </div>
 
                   {latestRecap && (
-                    <div className="rounded-xl bg-white p-2.5 text-[11px] text-hearth-bark">
-                      <p className="flex items-center gap-1 font-semibold text-hearth-ember">
+                    <div className="rounded-xl bg-white p-2.5 text-[11px] text-idam-bark">
+                      <p className="flex items-center gap-1 font-semibold text-idam-ember">
                         <Sparkles className="h-3 w-3" />
                         Latest AI Hallway Recap
                       </p>
-                      <p className="mt-1 line-clamp-2 text-hearth-bark/80">
+                      <p className="mt-1 line-clamp-2 text-idam-bark/80">
                         {latestRecap.bullets[0]}
                       </p>
                     </div>
@@ -207,7 +207,7 @@ export function RightDrawer({
 
                   <Link
                     href={`/workspace/${workspaceSlug}/room/${room.id}`}
-                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-hearth-ink py-2 text-xs font-semibold text-white transition hover:opacity-90"
+                    className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-idam-ink py-2 text-xs font-semibold text-white transition hover:opacity-90"
                   >
                     <DoorOpen className="h-3.5 w-3.5" />
                     Open Whiteboard &amp; Room View
@@ -245,18 +245,18 @@ export function RightDrawer({
                     }
                     className={`flex w-full items-center justify-between rounded-2xl border p-3 text-left transition ${
                       selected
-                        ? 'border-hearth-sky bg-sky-50/70'
-                        : 'border-hearth-stone bg-white hover:bg-hearth-cream/60'
+                        ? 'border-idam-sky bg-sky-50/70'
+                        : 'border-idam-stone bg-white hover:bg-idam-cream/60'
                     }`}
                   >
                     <div className="flex items-center gap-2.5">
                       <span className="text-lg">{track.emoji}</span>
                       <div>
-                        <p className="text-xs font-bold text-hearth-ink">{track.label}</p>
-                        <p className="text-[11px] text-hearth-bark/70">{track.bpm}</p>
+                        <p className="text-xs font-bold text-idam-ink">{track.label}</p>
+                        <p className="text-[11px] text-idam-bark/70">{track.bpm}</p>
                       </div>
                     </div>
-                    <span className="text-xs font-semibold text-hearth-sky">
+                    <span className="text-xs font-semibold text-idam-sky">
                       {selected ? 'Playing' : 'Play'}
                     </span>
                   </button>
@@ -264,16 +264,16 @@ export function RightDrawer({
               })}
             </div>
 
-            <div className="space-y-2 rounded-2xl border border-hearth-stone p-3">
+            <div className="space-y-2 rounded-2xl border border-idam-stone p-3">
               <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="inline-flex items-center gap-1.5 text-hearth-ink">
-                  <Waves className="h-3.5 w-3.5 text-hearth-sky" />
+                <span className="inline-flex items-center gap-1.5 text-idam-ink">
+                  <Waves className="h-3.5 w-3.5 text-idam-sky" />
                   Local Volume
                 </span>
                 <button
                   type="button"
                   onClick={() => setAmbientSound({ muted: !ambientSound.muted })}
-                  className="rounded-lg bg-hearth-sand px-2 py-0.5 text-[11px]"
+                  className="rounded-lg bg-idam-sand px-2 py-0.5 text-[11px]"
                 >
                   {ambientSound.muted ? (
                     <span className="inline-flex items-center gap-1">
@@ -293,7 +293,7 @@ export function RightDrawer({
                 step={0.05}
                 value={ambientSound.volume}
                 onChange={(e) => setAmbientSound({ volume: parseFloat(e.target.value) })}
-                className="w-full accent-hearth-sky"
+                className="w-full accent-idam-sky"
               />
             </div>
           </div>
@@ -311,12 +311,12 @@ export function RightDrawer({
               </p>
             </div>
 
-            <div className="rounded-2xl border border-hearth-stone bg-white p-4">
-              <p className="flex items-center gap-1.5 text-xs font-bold text-hearth-ink">
-                <Users className="h-4 w-4 text-hearth-ember" />
+            <div className="rounded-2xl border border-idam-stone bg-white p-4">
+              <p className="flex items-center gap-1.5 text-xs font-bold text-idam-ink">
+                <Users className="h-4 w-4 text-idam-ember" />
                 5-Minute Coffee Roulette
               </p>
-              <p className="mt-1 text-[11px] text-hearth-bark/75">
+              <p className="mt-1 text-[11px] text-idam-bark/75">
                 Opt in to get paired for a quick 5-minute serendipitous chat with an idle
                 teammate.
               </p>
@@ -325,7 +325,7 @@ export function RightDrawer({
                 <button
                   type="button"
                   onClick={requestCoffeeMatch}
-                  className="mt-3 w-full rounded-xl bg-hearth-sage py-2 text-xs font-semibold text-white hover:opacity-95"
+                  className="mt-3 w-full rounded-xl bg-idam-sage py-2 text-xs font-semibold text-white hover:opacity-95"
                 >
                   Opt In for 5-Min Coffee Match
                 </button>
@@ -335,15 +335,15 @@ export function RightDrawer({
                 <button
                   type="button"
                   onClick={cancelCoffeeMatch}
-                  className="mt-3 w-full rounded-xl bg-hearth-sand py-2 text-xs font-semibold text-hearth-ink"
+                  className="mt-3 w-full rounded-xl bg-idam-sand py-2 text-xs font-semibold text-idam-ink"
                 >
                   Finding an idle teammate… (Cancel)
                 </button>
               )}
 
               {coffeeMatch.status === 'MATCHED' && (
-                <div className="mt-3 space-y-2 rounded-xl bg-hearth-cream p-3 text-xs">
-                  <p className="font-bold text-hearth-ink">
+                <div className="mt-3 space-y-2 rounded-xl bg-idam-cream p-3 text-xs">
+                  <p className="font-bold text-idam-ink">
                     Matched with {coffeeMatch.partnerName}!
                   </p>
                   <div className="flex gap-2">
@@ -353,14 +353,14 @@ export function RightDrawer({
                         const priya = peers.find((p) => p.id === 'bot-priya');
                         if (priya) setWalkTarget({ x: priya.x - 56, y: priya.y });
                       }}
-                      className="flex-1 rounded-lg bg-hearth-ember py-1.5 font-semibold text-white"
+                      className="flex-1 rounded-lg bg-idam-ember py-1.5 font-semibold text-white"
                     >
                       Walk to Watercooler
                     </button>
                     <button
                       type="button"
                       onClick={cancelCoffeeMatch}
-                      className="rounded-lg border border-hearth-stone bg-white px-2.5 py-1.5 font-semibold"
+                      className="rounded-lg border border-idam-stone bg-white px-2.5 py-1.5 font-semibold"
                     >
                       Done
                     </button>

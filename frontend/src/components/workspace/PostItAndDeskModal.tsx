@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Calendar, Music, Shield, StickyNote, X } from 'lucide-react';
-import { DESK_TRINKETS, type PostItNote } from '@hearth/shared';
+import { DESK_TRINKETS, type PostItNote } from '@idam/shared';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
 const NOTE_COLORS: Record<PostItNote['color'], string> = {
@@ -56,15 +56,15 @@ export function PostItAndDeskModal({
       {/* Greeting Post-It Stack on Login / Desk Arrival */}
       {showInbox && myUnreadNotes.length > 0 && (
         <div className="fixed left-5 top-20 z-30 w-72 space-y-2">
-          <div className="flex items-center justify-between rounded-xl bg-white/95 px-3 py-1.5 text-xs font-bold text-hearth-ink shadow-card">
+          <div className="flex items-center justify-between rounded-xl bg-white/95 px-3 py-1.5 text-xs font-bold text-idam-ink shadow-card">
             <span className="inline-flex items-center gap-1.5">
-              <StickyNote className="h-3.5 w-3.5 text-hearth-amber" />
+              <StickyNote className="h-3.5 w-3.5 text-idam-amber" />
               Desk Post-Its ({myUnreadNotes.length} new)
             </span>
             <button
               type="button"
               onClick={() => setShowInbox(false)}
-              className="text-hearth-bark/60 hover:text-hearth-ink"
+              className="text-idam-bark/60 hover:text-idam-ink"
             >
               Hide
             </button>
@@ -94,7 +94,7 @@ export function PostItAndDeskModal({
 
       {/* Leave a Post-It Composer Modal */}
       {postItTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-hearth-ink/35 p-4 backdrop-blur-xs">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-idam-ink/35 p-4 backdrop-blur-xs">
           <form
             onSubmit={(e) => {
               e.preventDefault();
@@ -108,16 +108,16 @@ export function PostItAndDeskModal({
               setMessage('');
               onClosePostIt();
             }}
-            className="w-full max-w-md space-y-4 rounded-3xl border border-hearth-stone bg-white p-6 shadow-dock"
+            className="w-full max-w-md space-y-4 rounded-3xl border border-idam-stone bg-white p-6 shadow-dock"
           >
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-hearth-ink">
+              <h3 className="text-base font-bold text-idam-ink">
                 Stick a Post-It on {postItTarget.recipientName}&apos;s Desk
               </h3>
               <button
                 type="button"
                 onClick={onClosePostIt}
-                className="rounded-lg p-1 text-hearth-bark/60 hover:bg-hearth-sand"
+                className="rounded-lg p-1 text-idam-bark/60 hover:bg-idam-sand"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -131,7 +131,7 @@ export function PostItAndDeskModal({
                   onClick={() => setColor(c)}
                   className={`rounded-xl border px-3 py-1.5 text-xs font-semibold capitalize ${
                     NOTE_COLORS[c]
-                  } ${color === c ? 'ring-2 ring-hearth-ink' : 'opacity-70'}`}
+                  } ${color === c ? 'ring-2 ring-idam-ink' : 'opacity-70'}`}
                 >
                   {c}
                 </button>
@@ -152,13 +152,13 @@ export function PostItAndDeskModal({
               <button
                 type="button"
                 onClick={onClosePostIt}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-hearth-bark hover:bg-hearth-sand"
+                className="rounded-xl px-4 py-2 text-xs font-semibold text-idam-bark hover:bg-idam-sand"
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="rounded-xl bg-hearth-ember px-4 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-idam-ember px-4 py-2 text-xs font-semibold text-white"
               >
                 Stick Post-It
               </button>
@@ -169,34 +169,34 @@ export function PostItAndDeskModal({
 
       {/* Personal Desk & Presence Customizer Modal */}
       {deskModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-hearth-ink/35 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-lg space-y-5 rounded-3xl border border-hearth-stone bg-white p-6 shadow-dock">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-idam-ink/35 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-lg space-y-5 rounded-3xl border border-idam-stone bg-white p-6 shadow-dock">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-hearth-ink">
+              <h3 className="text-base font-bold text-idam-ink">
                 Customize Your Desk &amp; Presence
               </h3>
               <button
                 type="button"
                 onClick={onCloseDeskModal}
-                className="rounded-lg p-1 text-hearth-bark/60 hover:bg-hearth-sand"
+                className="rounded-lg p-1 text-idam-bark/60 hover:bg-idam-sand"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <label className="block space-y-1 text-xs font-medium text-hearth-bark">
+            <label className="block space-y-1 text-xs font-medium text-idam-bark">
               <span>Desk Status Quote</span>
               <input
                 type="text"
                 maxLength={50}
                 value={quoteDraft}
                 onChange={(e) => setQuoteDraft(e.target.value)}
-                className="w-full rounded-xl border border-hearth-stone px-3 py-2 text-sm text-hearth-ink focus:border-hearth-ember focus:outline-none"
+                className="w-full rounded-xl border border-idam-stone px-3 py-2 text-sm text-idam-ink focus:border-idam-ember focus:outline-none"
               />
             </label>
 
             <div>
-              <p className="mb-2 text-xs font-medium text-hearth-bark">
+              <p className="mb-2 text-xs font-medium text-idam-bark">
                 Desk Trinkets (up to 3)
               </p>
               <div className="flex flex-wrap gap-2">
@@ -209,8 +209,8 @@ export function PostItAndDeskModal({
                       onClick={() => toggleTrinket(t.id)}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium ${
                         selected
-                          ? 'border-hearth-ember bg-hearth-ember/10 text-hearth-ink'
-                          : 'border-hearth-stone bg-white text-hearth-bark'
+                          ? 'border-idam-ember bg-idam-ember/10 text-idam-ink'
+                          : 'border-idam-stone bg-white text-idam-bark'
                       }`}
                     >
                       <span>{t.emoji}</span>
@@ -227,14 +227,14 @@ export function PostItAndDeskModal({
                 onClick={toggleMyDndShield}
                 className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left text-xs transition ${
                   me.dndShield?.active
-                    ? 'border-hearth-amber bg-hearth-amber/15 text-hearth-ink'
-                    : 'border-hearth-stone hover:bg-hearth-cream'
+                    ? 'border-idam-amber bg-idam-amber/15 text-idam-ink'
+                    : 'border-idam-stone hover:bg-idam-cream'
                 }`}
               >
-                <Calendar className="h-4 w-4 shrink-0 text-hearth-amber" />
+                <Calendar className="h-4 w-4 shrink-0 text-idam-amber" />
                 <div>
                   <p className="font-bold">Calendar DND Shield</p>
-                  <p className="text-[11px] text-hearth-bark/75">
+                  <p className="text-[11px] text-idam-bark/75">
                     {me.dndShield?.active ? 'Active around desk' : 'Click to simulate block'}
                   </p>
                 </div>
@@ -245,14 +245,14 @@ export function PostItAndDeskModal({
                 onClick={toggleMySpotify}
                 className={`flex items-center gap-2.5 rounded-2xl border p-3 text-left text-xs transition ${
                   me.spotifyTrack
-                    ? 'border-hearth-sage bg-hearth-sage/10 text-hearth-ink'
-                    : 'border-hearth-stone hover:bg-hearth-cream'
+                    ? 'border-idam-sage bg-idam-sage/10 text-idam-ink'
+                    : 'border-idam-stone hover:bg-idam-cream'
                 }`}
               >
-                <Music className="h-4 w-4 shrink-0 text-hearth-sage" />
+                <Music className="h-4 w-4 shrink-0 text-idam-sage" />
                 <div>
                   <p className="font-bold">Spotify Now Playing</p>
-                  <p className="text-[11px] text-hearth-bark/75">
+                  <p className="text-[11px] text-idam-bark/75">
                     {me.spotifyTrack ? `${me.spotifyTrack.title}` : 'Badge off'}
                   </p>
                 </div>
@@ -260,8 +260,8 @@ export function PostItAndDeskModal({
             </div>
 
             <div className="flex items-center justify-between pt-1">
-              <span className="inline-flex items-center gap-1 text-[11px] text-hearth-bark/70">
-                <Shield className="h-3.5 w-3.5 text-hearth-sage" />
+              <span className="inline-flex items-center gap-1 text-[11px] text-idam-bark/70">
+                <Shield className="h-3.5 w-3.5 text-idam-sage" />
                 Changes sync to your studio desk
               </span>
               <button
@@ -270,7 +270,7 @@ export function PostItAndDeskModal({
                   setMyTrinkets(trinketsDraft, quoteDraft);
                   onCloseDeskModal();
                 }}
-                className="rounded-xl bg-hearth-ember px-5 py-2 text-xs font-semibold text-white"
+                className="rounded-xl bg-idam-ember px-5 py-2 text-xs font-semibold text-white"
               >
                 Save Desk
               </button>

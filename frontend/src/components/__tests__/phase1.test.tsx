@@ -30,7 +30,7 @@ describe('Phase 1 UI flows', () => {
   it('handles magic link submission on /login', async () => {
     render(<LoginPage />);
     const emailInput = screen.getByPlaceholderText('you@company.com');
-    fireEvent.change(emailInput, { target: { value: 'maya@hearth.studio' } });
+    fireEvent.change(emailInput, { target: { value: 'maya@idam.studio' } });
     fireEvent.click(screen.getByRole('button', { name: /send magic link/i }));
     await waitFor(() => {
       expect(screen.getByText(/magic link dispatched/i)).toBeTruthy();
@@ -44,8 +44,8 @@ describe('Phase 1 UI flows', () => {
     expect(screen.getByText(/privacy by default/i)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: /next: personalize desk/i }));
     expect(screen.getByText(/30-second personal desk setup/i)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /enter hearth studio/i }));
-    expect(pushMock).toHaveBeenCalledWith('/workspace/hearth-hq');
+    fireEvent.click(screen.getByRole('button', { name: /enter idam studio/i }));
+    expect(pushMock).toHaveBeenCalledWith('/workspace/idam-hq');
   });
 
   it('renders scoped room access notice on /invite/[token]', async () => {
@@ -55,7 +55,7 @@ describe('Phase 1 UI flows', () => {
     fireEvent.click(screen.getByRole('button', { name: /join design studio as guest/i }));
     await waitFor(() => {
       expect(pushMock).toHaveBeenCalledWith(
-        '/workspace/hearth-hq/room/room-design-studio?guest=true&name=External%20Collaborator'
+        '/workspace/idam-hq/room/room-design-studio?guest=true&name=External%20Collaborator'
       );
     });
   });

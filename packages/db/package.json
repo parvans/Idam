@@ -1,5 +1,5 @@
 {
-  "name": "@hearth/db",
+  "name": "@idam/db",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -20,7 +20,7 @@
     "db:seed": "tsx src/seed.ts"
   },
   "dependencies": {
-    "@hearth/shared": "workspace:*",
+    "@idam/shared": "workspace:*",
     "drizzle-orm": "^0.40.0",
     "pg": "^8.13.3"
   },

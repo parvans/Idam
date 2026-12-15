@@ -7,9 +7,9 @@ import type {
 } from './types';
 
 export const DEFAULT_OFFICE_LAYOUT: FloorplanLayout = {
-  id: 'layout-hearth-hq',
-  workspaceSlug: 'hearth-hq',
-  name: 'Hearth Studio HQ',
+  id: 'layout-idam-hq',
+  workspaceSlug: 'idam-hq',
+  name: 'Idam Studio HQ',
   worldWidth: 2400,
   worldHeight: 1600,
   audioRadiusMin: 95,
@@ -133,7 +133,7 @@ export const DEFAULT_OFFICE_LAYOUT: FloorplanLayout = {
       width: 120,
       height: 68,
       trinkets: ['lamp', 'duck'],
-      statusQuote: 'Building Hearth',
+      statusQuote: 'Building Idam',
     },
     {
       id: 'desk-leo',
@@ -349,8 +349,8 @@ export const INITIAL_ROOM_ARTIFACTS: Record<string, RoomArtifact> = {
     pinnedLinks: [
       {
         id: 'link-1',
-        title: 'Hearth Design System Tokens (Figma)',
-        url: 'https://figma.com/file/hearth-tokens',
+        title: 'Idam Design System Tokens (Figma)',
+        url: 'https://figma.com/file/idam-tokens',
         addedBy: 'Leo Rivera',
         createdAt: 'Today, 09:45',
       },
@@ -426,7 +426,7 @@ export const DESK_TRINKETS = [
 export const SANDBOX_MINI_LAYOUT: FloorplanLayout = {
   id: 'layout-sandbox',
   workspaceSlug: 'sandbox',
-  name: 'Hearth Live Sandbox',
+  name: 'Idam Live Sandbox',
   worldWidth: 920,
   worldHeight: 480,
   audioRadiusMin: 75,

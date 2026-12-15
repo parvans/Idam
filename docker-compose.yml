@@ -1,24 +1,24 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: hearth-postgres
+    container_name: idam-postgres
     environment:
-      POSTGRES_USER: hearth
-      POSTGRES_PASSWORD: hearth_dev_password
-      POSTGRES_DB: hearth
+      POSTGRES_USER: idam
+      POSTGRES_PASSWORD: idam_dev_password
+      POSTGRES_DB: idam
     ports:
       - "5432:5432"
     volumes:
-      - hearth_pgdata:/var/lib/postgresql/data
+      - idam_pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U hearth -d hearth"]
+      test: ["CMD-SHELL", "pg_isready -U idam -d idam"]
       interval: 5s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: hearth-redis
+    container_name: idam-redis
     ports:
       - "6379:6379"
     healthcheck:
@@ -29,7 +29,7 @@ services:
 
   livekit:
     image: livekit/livekit-server:latest
-    container_name: hearth-livekit
+    container_name: idam-livekit
     command: --dev --bind 0.0.0.0 --config /etc/livekit.yaml
     ports:
       - "7880:7880"
@@ -39,4 +39,4 @@ services:
       - ./infra/livekit.yaml:/etc/livekit.yaml:ro
 
 volumes:
-  hearth_pgdata:
+  idam_pgdata:

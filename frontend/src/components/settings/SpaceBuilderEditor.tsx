@@ -13,9 +13,9 @@ import {
   type FloorplanLayout,
   type Zone,
   type ZoneType,
-} from '@hearth/shared';
+} from '@idam/shared';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
-import { hearthApi } from '@/adapters/apiClient';
+import { idamApi } from '@/adapters/apiClient';
 
 const SNAP = 20;
 const snap = (v: number) => Math.round(v / SNAP) * SNAP;
@@ -98,7 +98,7 @@ export function SpaceBuilderEditor() {
 
   const handleSave = () => {
     updateLayout(draft);
-    void hearthApi.saveLayout(draft.workspaceSlug, draft);
+    void idamApi.saveLayout(draft.workspaceSlug, draft);
     setSavedBanner(true);
     setTimeout(() => setSavedBanner(false), 2200);
   };
@@ -113,7 +113,7 @@ export function SpaceBuilderEditor() {
   return (
     <div className="space-y-5">
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-hearth-stone bg-white p-4 shadow-card">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-idam-stone bg-white p-4 shadow-card">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
@@ -142,7 +142,7 @@ export function SpaceBuilderEditor() {
           <button
             type="button"
             onClick={addDesk}
-            className="inline-flex items-center gap-1 rounded-xl bg-hearth-sand px-3 py-1.5 text-xs font-semibold text-hearth-ink hover:bg-hearth-stone"
+            className="inline-flex items-center gap-1 rounded-xl bg-idam-sand px-3 py-1.5 text-xs font-semibold text-idam-ink hover:bg-idam-stone"
           >
             <Plus className="h-3.5 w-3.5" />
             Desk
@@ -153,7 +153,7 @@ export function SpaceBuilderEditor() {
           <button
             type="button"
             onClick={handleReset}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-hearth-stone px-3 py-1.5 text-xs font-semibold text-hearth-bark hover:bg-hearth-cream"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-idam-stone px-3 py-1.5 text-xs font-semibold text-idam-bark hover:bg-idam-cream"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset Default
@@ -161,7 +161,7 @@ export function SpaceBuilderEditor() {
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-hearth-ember px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-95"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-idam-ember px-4 py-1.5 text-xs font-semibold text-white shadow-sm hover:opacity-95"
           >
             <Check className="h-3.5 w-3.5" />
             {savedBanner ? 'Saved to Studio!' : 'Save Floorplan'}
@@ -202,7 +202,7 @@ export function SpaceBuilderEditor() {
           onPointerLeave={() => {
             dragRef.current = null;
           }}
-          className="relative aspect-[2400/1600] w-full overflow-hidden rounded-3xl border border-hearth-stone bg-[#faf6ef] shadow-card select-none"
+          className="relative aspect-[2400/1600] w-full overflow-hidden rounded-3xl border border-idam-stone bg-[#faf6ef] shadow-card select-none"
         >
           {/* Zones */}
           {draft.zones
@@ -236,8 +236,8 @@ export function SpaceBuilderEditor() {
                     height: `${(zone.height / draft.worldHeight) * 100}%`,
                   }}
                   className={`absolute cursor-move rounded-2xl border-2 p-2 text-[11px] font-bold transition ${
-                    palette[zone.type] ?? 'border-hearth-stone bg-white/70'
-                  } ${isSelected ? 'ring-2 ring-hearth-ink' : ''}`}
+                    palette[zone.type] ?? 'border-idam-stone bg-white/70'
+                  } ${isSelected ? 'ring-2 ring-idam-ink' : ''}`}
                 >
                   <span className="truncate block">{zone.name}</span>
                 </div>
@@ -267,8 +267,8 @@ export function SpaceBuilderEditor() {
                   width: `${(desk.width / draft.worldWidth) * 100}%`,
                   height: `${(desk.height / draft.worldHeight) * 100}%`,
                 }}
-                className={`absolute flex cursor-move items-center justify-center rounded-lg border border-[#b09675] bg-[#e6d3ba] px-1 text-[10px] font-bold text-hearth-ink shadow-sm ${
-                  isSelected ? 'ring-2 ring-hearth-ember' : ''
+                className={`absolute flex cursor-move items-center justify-center rounded-lg border border-[#b09675] bg-[#e6d3ba] px-1 text-[10px] font-bold text-idam-ink shadow-sm ${
+                  isSelected ? 'ring-2 ring-idam-ember' : ''
                 }`}
               >
                 <span className="truncate">{desk.ownerName ?? 'Desk'}</span>
@@ -278,14 +278,14 @@ export function SpaceBuilderEditor() {
         </div>
 
         {/* Right Property & Audio Radius Inspector */}
-        <div className="space-y-4 rounded-3xl border border-hearth-stone bg-white p-5 shadow-card">
-          <h3 className="text-sm font-bold text-hearth-ink">Blueprint Inspector</h3>
+        <div className="space-y-4 rounded-3xl border border-idam-stone bg-white p-5 shadow-card">
+          <h3 className="text-sm font-bold text-idam-ink">Blueprint Inspector</h3>
 
           {selectedZone ? (
             <div className="space-y-3 text-xs">
-              <p className="font-semibold text-hearth-ember">Zone: {selectedZone.type}</p>
+              <p className="font-semibold text-idam-ember">Zone: {selectedZone.type}</p>
               <label className="block space-y-1">
-                <span className="font-medium text-hearth-bark">Zone Name</span>
+                <span className="font-medium text-idam-bark">Zone Name</span>
                 <input
                   type="text"
                   value={selectedZone.name}
@@ -297,13 +297,13 @@ export function SpaceBuilderEditor() {
                       ),
                     }))
                   }
-                  className="w-full rounded-xl border border-hearth-stone px-3 py-1.5 text-sm"
+                  className="w-full rounded-xl border border-idam-stone px-3 py-1.5 text-sm"
                 />
               </label>
 
               <div className="grid grid-cols-2 gap-2">
                 <label className="space-y-1">
-                  <span className="font-medium text-hearth-bark">Width</span>
+                  <span className="font-medium text-idam-bark">Width</span>
                   <input
                     type="number"
                     step={20}
@@ -320,11 +320,11 @@ export function SpaceBuilderEditor() {
                         ),
                       }))
                     }
-                    className="w-full rounded-xl border border-hearth-stone px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-idam-stone px-2.5 py-1.5 font-mono text-xs"
                   />
                 </label>
                 <label className="space-y-1">
-                  <span className="font-medium text-hearth-bark">Height</span>
+                  <span className="font-medium text-idam-bark">Height</span>
                   <input
                     type="number"
                     step={20}
@@ -341,7 +341,7 @@ export function SpaceBuilderEditor() {
                         ),
                       }))
                     }
-                    className="w-full rounded-xl border border-hearth-stone px-2.5 py-1.5 font-mono text-xs"
+                    className="w-full rounded-xl border border-idam-stone px-2.5 py-1.5 font-mono text-xs"
                   />
                 </label>
               </div>
@@ -355,7 +355,7 @@ export function SpaceBuilderEditor() {
                   }));
                   setSelected(null);
                 }}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-hearth-rose/10 py-2 font-semibold text-hearth-rose"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-idam-rose/10 py-2 font-semibold text-idam-rose"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Remove Zone
@@ -363,9 +363,9 @@ export function SpaceBuilderEditor() {
             </div>
           ) : selectedDesk ? (
             <div className="space-y-3 text-xs">
-              <p className="font-semibold text-hearth-ember">Desk Assignment</p>
+              <p className="font-semibold text-idam-ember">Desk Assignment</p>
               <label className="block space-y-1">
-                <span className="font-medium text-hearth-bark">Assigned Owner</span>
+                <span className="font-medium text-idam-bark">Assigned Owner</span>
                 <input
                   type="text"
                   value={selectedDesk.ownerName ?? ''}
@@ -377,7 +377,7 @@ export function SpaceBuilderEditor() {
                       ),
                     }))
                   }
-                  className="w-full rounded-xl border border-hearth-stone px-3 py-1.5 text-sm"
+                  className="w-full rounded-xl border border-idam-stone px-3 py-1.5 text-sm"
                 />
               </label>
 
@@ -390,21 +390,21 @@ export function SpaceBuilderEditor() {
                   }));
                   setSelected(null);
                 }}
-                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-hearth-rose/10 py-2 font-semibold text-hearth-rose"
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-idam-rose/10 py-2 font-semibold text-idam-rose"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 Remove Desk
               </button>
             </div>
           ) : (
-            <p className="rounded-xl bg-hearth-cream p-3 text-xs text-hearth-bark/80">
+            <p className="rounded-xl bg-idam-cream p-3 text-xs text-idam-bark/80">
               Drag any zone or desk on the floorplan to rearrange your studio, or click one to
               edit its dimensions.
             </p>
           )}
 
-          <div className="space-y-3 border-t border-hearth-stone/70 pt-4 text-xs">
-            <p className="font-bold text-hearth-ink">Spatial Audio Radii</p>
+          <div className="space-y-3 border-t border-idam-stone/70 pt-4 text-xs">
+            <p className="font-bold text-idam-ink">Spatial Audio Radii</p>
             <label className="block space-y-1">
               <div className="flex justify-between">
                 <span>Full-Volume Radius (rMin)</span>
@@ -418,7 +418,7 @@ export function SpaceBuilderEditor() {
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, audioRadiusMin: Number(e.target.value) }))
                 }
-                className="w-full accent-hearth-ember"
+                className="w-full accent-idam-ember"
               />
             </label>
 
@@ -435,7 +435,7 @@ export function SpaceBuilderEditor() {
                 onChange={(e) =>
                   setDraft((prev) => ({ ...prev, audioRadiusMax: Number(e.target.value) }))
                 }
-                className="w-full accent-hearth-ember"
+                className="w-full accent-idam-ember"
               />
             </label>
           </div>

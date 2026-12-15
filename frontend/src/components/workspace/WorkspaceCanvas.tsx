@@ -7,7 +7,7 @@ import {
   distance,
   resolveWallCollisions,
   type Point,
-} from '@hearth/shared';
+} from '@idam/shared';
 import { Camera } from '@/engine/Camera';
 import { CanvasEngine } from '@/engine/CanvasEngine';
 import { SimulationBotDriver } from '@/engine/SimulationBotDriver';

@@ -8,7 +8,7 @@ import {
   type Point,
   type PostItNote,
   type PresenceMember,
-} from '@hearth/shared';
+} from '@idam/shared';
 import type { WaveRipple } from '@/store/useWorkspaceStore';
 import type { Camera } from './Camera';
 

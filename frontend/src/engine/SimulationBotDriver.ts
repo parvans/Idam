@@ -1,4 +1,4 @@
-import { detectZone, type FloorplanLayout, type PresenceMember } from '@hearth/shared';
+import { detectZone, type FloorplanLayout, type PresenceMember } from '@idam/shared';
 
 /**
  * Drives gentle autonomous teammate movement & realistic voice cadence

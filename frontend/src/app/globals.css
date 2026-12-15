@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --hearth-bg: #faf6f0;
-  --hearth-surface: #ffffff;
-  --hearth-ink: #221a14;
-  --hearth-ember: #e0643b;
+  --idam-bg: #faf6f0;
+  --idam-surface: #ffffff;
+  --idam-ink: #221a14;
+  --idam-ember: #e0643b;
 }
 
 html,
 body {
-  background-color: var(--hearth-bg);
-  color: var(--hearth-ink);
+  background-color: var(--idam-bg);
+  color: var(--idam-ink);
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 

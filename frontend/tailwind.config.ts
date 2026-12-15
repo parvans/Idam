@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        hearth: {
+        idam: {
           cream: '#faf6f0',
           sand: '#f2eadf',
           stone: '#e5dac9',

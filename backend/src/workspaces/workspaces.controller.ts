@@ -10,7 +10,7 @@ import {
   Put,
   UseGuards,
 } from '@nestjs/common';
-import { FloorplanLayoutSchema } from '@hearth/shared';
+import { FloorplanLayoutSchema } from '@idam/shared';
 import { z } from 'zod';
 import { AuthGuard, RolesGuard } from '../auth/auth.guard';
 import { Roles } from '../auth/roles.decorator';

@@ -11,7 +11,7 @@ import {
   resolveWallCollisions,
   type Point,
   type PresenceMember,
-} from '@hearth/shared';
+} from '@idam/shared';
 import { SpatialAudioClient } from '@/audio/SpatialAudioClient';
 
 interface SandboxPeer extends PresenceMember {
@@ -280,20 +280,20 @@ export function HeroSandbox() {
   };
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-hearth-stone bg-white shadow-dock">
+    <div className="overflow-hidden rounded-3xl border border-idam-stone bg-white shadow-dock">
       {/* Top interactive status bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-hearth-stone/70 bg-hearth-cream/70 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-idam-stone/70 bg-idam-cream/70 px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-hearth-ink shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-idam-ink shadow-sm">
             {zoneLabel.includes('Isolated') ? (
-              <Lock className="h-3.5 w-3.5 text-hearth-amber" />
+              <Lock className="h-3.5 w-3.5 text-idam-amber" />
             ) : (
-              <Compass className="h-3.5 w-3.5 text-hearth-ember" />
+              <Compass className="h-3.5 w-3.5 text-idam-ember" />
             )}
             {zoneLabel}
           </span>
           {activeHuddle && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-hearth-sage/15 px-3 py-1 text-xs font-semibold text-hearth-sage">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-idam-sage/15 px-3 py-1 text-xs font-semibold text-idam-sage">
               <Users className="h-3.5 w-3.5" />
               Ephemeral Huddle Active
             </span>
@@ -305,8 +305,8 @@ export function HeroSandbox() {
           onClick={toggleAudioDemo}
           className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
             audioEnabled
-              ? 'bg-hearth-sage text-white shadow-sm'
-              : 'bg-hearth-ember text-white shadow-sm hover:opacity-95'
+              ? 'bg-idam-sage text-white shadow-sm'
+              : 'bg-idam-ember text-white shadow-sm hover:opacity-95'
           }`}
         >
           {audioEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
@@ -352,20 +352,20 @@ export function HeroSandbox() {
       </div>
 
       {/* Live spatial telemetry footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hearth-stone/70 bg-white px-4 py-2.5 text-xs">
-        <p className="text-hearth-bark/80">
-          <span className="font-semibold text-hearth-ink">Try it:</span> Click anywhere, drag your
-          avatar, or press <kbd className="rounded bg-hearth-sand px-1.5 py-0.5 font-mono">WASD</kbd>{' '}
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-idam-stone/70 bg-white px-4 py-2.5 text-xs">
+        <p className="text-idam-bark/80">
+          <span className="font-semibold text-idam-ink">Try it:</span> Click anywhere, drag your
+          avatar, or press <kbd className="rounded bg-idam-sand px-1.5 py-0.5 font-mono">WASD</kbd>{' '}
           / Arrow keys. Walk onto the Huddle Mat or enter the Glass Room!
         </p>
 
         <div className="flex items-center gap-3">
           {peerAudios.map((p) => (
             <div key={p.id} className="flex items-center gap-1.5 font-mono text-[11px]">
-              <span className="font-semibold text-hearth-ink">{p.name}:</span>
+              <span className="font-semibold text-idam-ink">{p.name}:</span>
               <span
                 className={
-                  p.gain > 0 ? 'font-semibold text-hearth-sage' : 'text-hearth-bark/50'
+                  p.gain > 0 ? 'font-semibold text-idam-sage' : 'text-idam-bark/50'
                 }
               >
                 {p.reason === 'ISOLATED' ? 'Isolated' : `${Math.round(p.gain * 100)}%`}

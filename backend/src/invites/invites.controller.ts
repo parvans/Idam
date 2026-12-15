@@ -13,7 +13,7 @@ import {
 import { z } from 'zod';
 import { AuthGuard, RolesGuard, type AuthenticatedRequest } from '../auth/auth.guard';
 import { Roles } from '../auth/roles.decorator';
-import { signHearthToken } from '../common/jwt';
+import { signIdamToken } from '../common/jwt';
 import { DataStoreService } from '../storage/data-store.service';
 
 const CreateInviteSchema = z.object({
@@ -68,7 +68,7 @@ export class InvitesController {
       throw new NotFoundException('Invite token not found or expired');
     }
 
-    const guestToken = signHearthToken(
+    const guestToken = signIdamToken(
       {
         sub: `guest-${Date.now()}`,
         name: parsed.data.guestName.trim(),

@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { z } from 'zod';
-import { signHearthToken } from '../common/jwt';
+import { signIdamToken } from '../common/jwt';
 import { DataStoreService } from '../storage/data-store.service';
 import { AuthGuard, type AuthenticatedRequest } from './auth.guard';
 
@@ -29,42 +29,42 @@ export class AuthController {
       throw new BadRequestException('Valid email address is required');
     }
     const member = await this.store.upsertUser(parsed.data.email, parsed.data.name);
-    const token = signHearthToken({
+    const token = signIdamToken({
       sub: member.userId,
       email: member.email,
       name: member.name,
       role: member.role,
-      workspaceSlug: 'hearth-hq',
+      workspaceSlug: 'idam-hq',
     });
 
     return {
       token,
       user: member,
-      workspaceSlug: 'hearth-hq',
+      workspaceSlug: 'idam-hq',
     };
   }
 
   @Post('demo')
   async demoLogin() {
-    const token = signHearthToken({
+    const token = signIdamToken({
       sub: 'local-user',
-      email: 'alex@hearth.studio',
+      email: 'alex@idam.studio',
       name: 'Alex Morgan',
       role: 'OWNER',
-      workspaceSlug: 'hearth-hq',
+      workspaceSlug: 'idam-hq',
     });
 
     return {
       token,
       user: {
         userId: 'local-user',
-        email: 'alex@hearth.studio',
+        email: 'alex@idam.studio',
         name: 'Alex Morgan',
         title: 'Product Engineer',
         avatarColor: '#e0643b',
         role: 'OWNER',
       },
-      workspaceSlug: 'hearth-hq',
+      workspaceSlug: 'idam-hq',
     };
   }
 

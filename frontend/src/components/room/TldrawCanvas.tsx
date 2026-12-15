@@ -8,7 +8,7 @@ const TldrawEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="flex h-full w-full items-center justify-center bg-hearth-cream/60 text-sm font-medium text-hearth-bark">
+      <div className="flex h-full w-full items-center justify-center bg-idam-cream/60 text-sm font-medium text-idam-bark">
         Loading multiplayer whiteboard…
       </div>
     ),
@@ -21,8 +21,8 @@ interface TldrawCanvasProps {
 
 export function TldrawCanvas({ roomId }: TldrawCanvasProps) {
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-hearth-stone bg-white shadow-card">
-      <TldrawEditor persistenceKey={`hearth-room-board-${roomId}`} />
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-idam-stone bg-white shadow-card">
+      <TldrawEditor persistenceKey={`idam-room-board-${roomId}`} />
     </div>
   );
 }
