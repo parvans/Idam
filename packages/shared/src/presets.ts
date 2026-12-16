@@ -6,6 +6,9 @@ import type {
   RoomArtifact,
 } from './types';
 
+// Starter data (DEFAULT_OFFICE_LAYOUT, SANDBOX_MINI_LAYOUT, simulated members, 
+// initial Post-Its, room artifacts, ambient soundscape presets, Watercooler prompts, and desk trinkets).
+
 export const DEFAULT_OFFICE_LAYOUT: FloorplanLayout = {
   id: 'layout-idam-hq',
   workspaceSlug: 'idam-hq',

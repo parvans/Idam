@@ -9,6 +9,9 @@ import type {
   StickyPointer,
 } from './types';
 
+// Typed Socket.io ClientToServerEvents and ServerToClientEvents contracts 
+// so frontend emits and backend listeners always match at compile time.
+
 export interface ClientToServerEvents {
   'workspace:join': (payload: { workspaceSlug: string; roomId?: string }) => void;
   'avatar:move': (payload: { x: number; y: number; vx: number; vy: number; seq: number }) => void;

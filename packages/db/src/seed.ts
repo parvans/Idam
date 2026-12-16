@@ -143,10 +143,7 @@ export async function seedDatabase(connectionString: string) {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const url =
-    process.env.DATABASE_URL ??
-    'postgresql://idam:idam_dev_password@localhost:5432/idam';
-  seedDatabase(url)
+  seedDatabase(process.env.DATABASE_URL || '')
     .then(() => console.log('Idam database seeded successfully.'))
     .catch((err) => {
       console.error('Failed to seed database:', err);

@@ -1,3 +1,4 @@
+// Zod validation schemas and TypeScript interfaces for the whole app
 import { z } from 'zod';
 
 export const UserRoleSchema = z.enum(['OWNER', 'MEMBER', 'GUEST']);
