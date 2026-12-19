@@ -2,10 +2,12 @@ import { Controller, Get, Inject, Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { InvitesModule } from './invites/invites.module';
 import { PostItsModule } from './postits/postits.module';
+import { RealtimeModule } from './realtime/realtime.module';
 import { RoomsModule } from './rooms/rooms.module';
 import { DataStoreService } from './storage/data-store.service';
 import { StorageModule } from './storage/storage.module';
 import { WorkspacesModule } from './workspaces/workspaces.module';
+import { YjsModule } from './yjs/yjs.module';
 
 @Controller('api/health')
 class HealthController {
@@ -29,6 +31,8 @@ class HealthController {
     RoomsModule,
     PostItsModule,
     InvitesModule,
+    RealtimeModule,
+    YjsModule,
   ],
   controllers: [HealthController],
 })

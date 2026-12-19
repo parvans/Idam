@@ -200,6 +200,7 @@ function FocusedRoomContent() {
         </div>
 
         <RoomArtifactsPanel
+          workspaceSlug={slug}
           roomId={roomId}
           userName={displayName}
           isGuest={isGuest}

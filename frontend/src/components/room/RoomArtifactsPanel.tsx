@@ -4,15 +4,18 @@ import { useEffect, useRef, useState } from 'react';
 import * as Y from 'yjs';
 import { ExternalLink, FileText, Link2, Plus, Sparkles, Trash2 } from 'lucide-react';
 import type { PinnedLink, RoomArtifact, RoomRecap } from '@idam/shared';
+import { IdamYjsProvider } from '@/adapters/yjsProvider';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
 interface RoomArtifactsPanelProps {
+  workspaceSlug?: string;
   roomId: string;
   userName: string;
   isGuest: boolean;
 }
 
 export function RoomArtifactsPanel({
+  workspaceSlug = 'idam-hq',
   roomId,
   userName,
   isGuest,
@@ -39,16 +42,29 @@ export function RoomArtifactsPanel({
   useEffect(() => {
     const doc = new Y.Doc();
     const yText = doc.getText('scratchpad');
-    yText.insert(0, artifact.scratchpad);
+    if (artifact.scratchpad) {
+      yText.insert(0, artifact.scratchpad);
+    }
     ydocRef.current = doc;
     setScratchText(yText.toString());
 
+    const observer = () => {
+      const next = yText.toString();
+      setScratchText(next);
+      updateRoomArtifact(roomId, { scratchpad: next });
+    };
+    yText.observe(observer);
+
+    const provider = new IdamYjsProvider(doc, workspaceSlug, roomId);
+
     return () => {
+      yText.unobserve(observer);
+      provider.destroy();
       doc.destroy();
       ydocRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [roomId]);
+  }, [roomId, workspaceSlug]);
 
   const handleScratchChange = (nextVal: string) => {
     setScratchText(nextVal);

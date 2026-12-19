@@ -84,6 +84,7 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
   private memArtifacts = new Map<string, Record<string, RoomArtifact>>([
     ['idam-hq', structuredClone(INITIAL_ROOM_ARTIFACTS)],
   ]);
+  private memYjsSnapshots = new Map<string, string>();
   private memInvites = new Map<string, GuestInviteRecord>([
     [
       'design-critique-2026',
@@ -385,6 +386,72 @@ export class DataStoreService implements OnModuleInit, OnModuleDestroy {
     const byRoom = this.memArtifacts.get(slug) ?? {};
     this.memArtifacts.set(slug, { ...byRoom, [roomId]: updated });
     return updated;
+  }
+
+  public async getRoomYjsSnapshot(slug: string, roomId: string): Promise<string | null> {
+    if (this.db) {
+      const [ws] = await this.db
+        .select()
+        .from(workspaces)
+        .where(eq(workspaces.slug, slug))
+        .limit(1);
+      if (ws) {
+        const [art] = await this.db
+          .select({ yjsSnapshotBase64: roomArtifacts.yjsSnapshotBase64 })
+          .from(roomArtifacts)
+          .where(and(eq(roomArtifacts.workspaceId, ws.id), eq(roomArtifacts.roomId, roomId)))
+          .limit(1);
+        if (art?.yjsSnapshotBase64) return art.yjsSnapshotBase64;
+      }
+    }
+    return this.memYjsSnapshots.get(`${slug}:${roomId}`) ?? null;
+  }
+
+  public async saveRoomYjsSnapshot(
+    slug: string,
+    roomId: string,
+    snapshotBase64: string,
+    scratchpad?: string
+  ): Promise<void> {
+    this.memYjsSnapshots.set(`${slug}:${roomId}`, snapshotBase64);
+    const current = await this.getRoomArtifact(slug, roomId);
+    const nextScratch = scratchpad !== undefined ? scratchpad : current.scratchpad;
+
+    if (this.db) {
+      const [ws] = await this.db
+        .select()
+        .from(workspaces)
+        .where(eq(workspaces.slug, slug))
+        .limit(1);
+      if (ws) {
+        await this.db
+          .insert(roomArtifacts)
+          .values({
+            id: `art-${slug}-${roomId}`,
+            workspaceId: ws.id,
+            roomId,
+            roomName: current.roomName,
+            scratchpad: nextScratch,
+            pinnedLinks: current.pinnedLinks,
+            yjsSnapshotBase64: snapshotBase64,
+            updatedAt: new Date(),
+          })
+          .onConflictDoUpdate({
+            target: [roomArtifacts.workspaceId, roomArtifacts.roomId],
+            set: {
+              scratchpad: nextScratch,
+              yjsSnapshotBase64: snapshotBase64,
+              updatedAt: new Date(),
+            },
+          });
+      }
+    }
+
+    const byRoom = this.memArtifacts.get(slug) ?? {};
+    this.memArtifacts.set(slug, {
+      ...byRoom,
+      [roomId]: { ...current, scratchpad: nextScratch },
+    });
   }
 
   public async listPostIts(slug: string): Promise<PostItNote[]> {

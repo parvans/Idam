@@ -12,17 +12,20 @@ import { Camera } from '@/engine/Camera';
 import { CanvasEngine } from '@/engine/CanvasEngine';
 import { SimulationBotDriver } from '@/engine/SimulationBotDriver';
 import { SpatialAudioClient } from '@/audio/SpatialAudioClient';
+import type { IdamSocketClient } from '@/adapters/socketClient';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
 interface WorkspaceCanvasProps {
   cameraRef: React.MutableRefObject<Camera>;
   audioClientRef: React.MutableRefObject<SpatialAudioClient | null>;
+  socketClientRef?: React.MutableRefObject<IdamSocketClient | null>;
   spatialAudioEnabled: boolean;
 }
 
 export function WorkspaceCanvas({
   cameraRef,
   audioClientRef,
+  socketClientRef,
   spatialAudioEnabled,
 }: WorkspaceCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -186,18 +189,21 @@ export function WorkspaceCanvas({
           layout.worldHeight
         );
         store.setMyPosition(resolved.x, resolved.y, moveX / dt, moveY / dt);
+        socketClientRef?.current?.emitMove(resolved.x, resolved.y, moveX / dt, moveY / dt);
       }
 
-      // 2. Step simulated teammates at ~20Hz (matches backend delta cadence)
-      botAccum += dt;
-      if (botAccum >= 0.05) {
-        botAccum = 0;
-        const nextPeers = botDriverRef.current.step(
-          useWorkspaceStore.getState().peers,
-          layout,
-          elapsedSec
-        );
-        store.setPeers(nextPeers);
+      // 2. Step simulated teammates at ~20Hz when in standalone UI mode
+      if (!store.isLiveSocket) {
+        botAccum += dt;
+        if (botAccum >= 0.05) {
+          botAccum = 0;
+          const nextPeers = botDriverRef.current.step(
+            useWorkspaceStore.getState().peers,
+            layout,
+            elapsedSec
+          );
+          store.setPeers(nextPeers);
+        }
       }
 
       // 3. Update spatial audio gain & stereo panning
@@ -238,7 +244,7 @@ export function WorkspaceCanvas({
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [audioClientRef, cameraRef]);
+  }, [audioClientRef, cameraRef, socketClientRef]);
 
   const getWorldPoint = (e: React.PointerEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current;

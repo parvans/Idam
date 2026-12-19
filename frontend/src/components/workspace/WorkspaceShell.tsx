@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Camera } from '@/engine/Camera';
 import { SpatialAudioClient } from '@/audio/SpatialAudioClient';
+import { IdamSocketClient } from '@/adapters/socketClient';
 import { useLocalProfileStore } from '@/store/useLocalProfileStore';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 import { WorkspaceCanvas } from './WorkspaceCanvas';
@@ -30,6 +31,7 @@ interface WorkspaceShellProps {
 export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
   const cameraRef = useRef(new Camera(980, 360, 0.92));
   const audioClientRef = useRef<SpatialAudioClient | null>(null);
+  const socketClientRef = useRef<IdamSocketClient | null>(null);
 
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [spatialAudioEnabled, setSpatialAudioEnabled] = useState(false);
@@ -49,6 +51,48 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
   const hydrateMeFromProfile = useWorkspaceStore((s) => s.hydrateMeFromProfile);
   const selectDesk = useWorkspaceStore((s) => s.selectDesk);
   const toggleHuddleRecapCapture = useWorkspaceStore((s) => s.toggleHuddleRecapCapture);
+
+  useEffect(() => {
+    const client = new IdamSocketClient();
+    socketClientRef.current = client;
+    client.connect(workspaceSlug, {
+      onConnected: () => useWorkspaceStore.getState().setLiveSocket(true),
+      onDisconnected: () => useWorkspaceStore.getState().setLiveSocket(false),
+      onSnapshot: ({ members }) => useWorkspaceStore.getState().applyRemoteSnapshot(members),
+      onDelta: ({ deltas }) => useWorkspaceStore.getState().applyRemoteDeltas(deltas),
+      onMemberUpdated: ({ member }) =>
+        useWorkspaceStore.getState().upsertRemoteMember(member),
+      onMemberLeft: ({ userId }) =>
+        useWorkspaceStore.getState().removeRemoteMember(userId),
+      onKnocked: (knock) => {
+        audioClientRef.current?.playGentleKnockChime();
+        useWorkspaceStore.getState().receiveIncomingKnock(knock);
+      },
+      onKnockResolved: ({ action, byUserId }) => {
+        useWorkspaceStore
+          .getState()
+          .showToast(
+            action === 'ACCEPT'
+              ? `${byUserId} accepted your knock and opened audio!`
+              : `${byUserId} asked for 5 mins.`
+          );
+      },
+      onShoulderTap: ({ fromUserName, active }) => {
+        if (active) {
+          audioClientRef.current?.playWalkieChirp();
+          useWorkspaceStore
+            .getState()
+            .showToast(`Walkie-Talkie Shoulder Tap from ${fromUserName}…`);
+        }
+      },
+      onEmoji: (burst) => useWorkspaceStore.getState().receiveEmojiBurst(burst),
+    });
+
+    return () => {
+      client.disconnect();
+      socketClientRef.current = null;
+    };
+  }, [workspaceSlug]);
 
   useEffect(() => {
     hydrateMeFromProfile({
@@ -97,6 +141,7 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
       <WorkspaceCanvas
         cameraRef={cameraRef}
         audioClientRef={audioClientRef}
+        socketClientRef={socketClientRef}
         spatialAudioEnabled={spatialAudioEnabled}
       />
 

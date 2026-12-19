@@ -21,6 +21,7 @@ import {
   type ShoulderTapState,
 } from '@idam/shared';
 import { idamApi } from '@/adapters/apiClient';
+import { getActiveSocketClient } from '@/adapters/socketClient';
 
 export interface WaveRipple {
   id: string;
@@ -32,6 +33,7 @@ export interface WaveRipple {
 
 interface WorkspaceState {
   layout: FloorplanLayout;
+  isLiveSocket: boolean;
   me: PresenceMember;
   peers: PresenceMember[];
   huddles: HuddleBubble[];
@@ -105,6 +107,21 @@ interface WorkspaceState {
   updateLayout: (layout: FloorplanLayout) => void;
   updateRoomArtifact: (roomId: string, patch: Partial<RoomArtifact>) => void;
   toggleHuddleRecapCapture: (huddleId: string) => void;
+
+  setLiveSocket: (connected: boolean) => void;
+  applyRemoteSnapshot: (members: PresenceMember[]) => void;
+  applyRemoteDeltas: (
+    deltas: Array<
+      Pick<
+        PresenceMember,
+        'id' | 'x' | 'y' | 'vx' | 'vy' | 'currentZoneId' | 'currentRoomId' | 'huddleId'
+      >
+    >
+  ) => void;
+  upsertRemoteMember: (member: PresenceMember) => void;
+  removeRemoteMember: (userId: string) => void;
+  receiveIncomingKnock: (knock: KnockEvent) => void;
+  receiveEmojiBurst: (burst: EmojiBurst) => void;
 }
 
 const INITIAL_ME: PresenceMember = {
@@ -154,6 +171,7 @@ function recomputeHuddles(
 
 export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
   layout: DEFAULT_OFFICE_LAYOUT,
+  isLiveSocket: false,
   me: INITIAL_ME,
   peers: INITIAL_SIMULATED_MEMBERS,
   huddles: computeHuddleClusters(
@@ -221,33 +239,46 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
 
   setWalkTarget: (walkTarget) => set({ walkTarget }),
 
-  setMyDeskState: (deskState) =>
+  setMyDeskState: (deskState) => {
     set((state) => {
       const nextMe = { ...state.me, deskState };
       return recomputeHuddles(nextMe, state.peers, state.layout);
-    }),
+    });
+    getActiveSocketClient()?.emitState(deskState, get().me.activityPointer);
+  },
 
-  setMyActivityPointer: (activityPointer) =>
-    set((state) => ({ me: { ...state.me, activityPointer } })),
+  setMyActivityPointer: (activityPointer) => {
+    set((state) => ({ me: { ...state.me, activityPointer } }));
+    getActiveSocketClient()?.emitState(get().me.deskState, activityPointer);
+  },
 
-  toggleMyMute: () =>
+  toggleMyMute: () => {
     set((state) => ({
       me: {
         ...state.me,
         isMuted: !state.me.isMuted,
         isSpeaking: state.me.isMuted,
       },
-    })),
+    }));
+    const m = get().me;
+    getActiveSocketClient()?.emitMedia(m.isMuted, m.isCameraOn, m.isScreenSharing);
+  },
 
-  toggleMyCamera: () =>
+  toggleMyCamera: () => {
     set((state) => ({
       me: { ...state.me, isCameraOn: !state.me.isCameraOn },
-    })),
+    }));
+    const m = get().me;
+    getActiveSocketClient()?.emitMedia(m.isMuted, m.isCameraOn, m.isScreenSharing);
+  },
 
-  toggleMyScreenShare: () =>
+  toggleMyScreenShare: () => {
     set((state) => ({
       me: { ...state.me, isScreenSharing: !state.me.isScreenSharing },
-    })),
+    }));
+    const m = get().me;
+    getActiveSocketClient()?.emitMedia(m.isMuted, m.isCameraOn, m.isScreenSharing);
+  },
 
   toggleMyDndShield: () =>
     set((state) => {
@@ -312,6 +343,11 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       statusToast: `Sent a gentle wave to ${target.name}…`,
     }));
 
+    if (get().isLiveSocket) {
+      getActiveSocketClient()?.emitKnock(targetUserId);
+      return;
+    }
+
     // Simulate realistic teammate response in UI mode
     setTimeout(() => {
       const currentTarget = get().peers.find((p) => p.id === targetUserId);
@@ -352,7 +388,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
     }));
   },
 
-  replyToKnock: (knockId, action) =>
+  replyToKnock: (knockId, action) => {
+    getActiveSocketClient()?.emitKnockReply(knockId, action);
     set((state) => {
       const knock = state.incomingKnocks.find((k) => k.id === knockId);
       const remaining = state.incomingKnocks.filter((k) => k.id !== knockId);
@@ -369,7 +406,8 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
         incomingKnocks: remaining,
         statusToast: `Let ${knock.fromUserName} know you'll ping them in 5 mins.`,
       };
-    }),
+    });
+  },
 
   startShoulderTap: (targetUserId) => {
     const target = get().peers.find((p) => p.id === targetUserId);
@@ -392,14 +430,21 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
         maxDurationMs: 15000,
       },
     });
+    getActiveSocketClient()?.emitShoulderTapStart(targetUserId);
     return true;
   },
 
-  stopShoulderTap: () => set({ shoulderTap: null }),
+  stopShoulderTap: () => {
+    const active = get().shoulderTap;
+    if (active?.targetUserId) {
+      getActiveSocketClient()?.emitShoulderTapEnd(active.targetUserId);
+    }
+    set({ shoulderTap: null });
+  },
 
-  triggerEmojiBurst: (emoji, at) =>
+  triggerEmojiBurst: (emoji, at) => {
+    const pos = at ?? { x: get().me.x, y: get().me.y };
     set((state) => {
-      const pos = at ?? { x: state.me.x, y: state.me.y };
       const burst: EmojiBurst = {
         id: `emoji-${Date.now()}-${Math.random()}`,
         userId: state.me.id,
@@ -414,7 +459,9 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
           burst,
         ],
       };
-    }),
+    });
+    getActiveSocketClient()?.emitEmoji(emoji, pos.x, pos.y);
+  },
 
   sendHighFive: (targetUserId) => {
     const target = get().peers.find((p) => p.id === targetUserId);
@@ -512,5 +559,62 @@ export const useWorkspaceStore = create<WorkspaceState>((set, get) => ({
       huddles: state.huddles.map((h) =>
         h.id === huddleId ? { ...h, isCapturingRecap: !h.isCapturingRecap } : h
       ),
+    })),
+
+  setLiveSocket: (isLiveSocket) => set({ isLiveSocket }),
+
+  applyRemoteSnapshot: (members) =>
+    set((state) => {
+      const remotePeers = members.filter((m) => m.id !== state.me.id);
+      return recomputeHuddles(state.me, remotePeers, state.layout);
+    }),
+
+  applyRemoteDeltas: (deltas) =>
+    set((state) => {
+      const byId = new Map(deltas.map((d) => [d.id, d]));
+      const nextPeers = state.peers.map((p) => {
+        const d = byId.get(p.id);
+        return d ? { ...p, ...d } : p;
+      });
+      return recomputeHuddles(state.me, nextPeers, state.layout);
+    }),
+
+  upsertRemoteMember: (member) =>
+    set((state) => {
+      if (member.id === state.me.id) return state;
+      const exists = state.peers.some((p) => p.id === member.id);
+      const nextPeers = exists
+        ? state.peers.map((p) => (p.id === member.id ? member : p))
+        : [...state.peers, member];
+      return recomputeHuddles(state.me, nextPeers, state.layout);
+    }),
+
+  removeRemoteMember: (userId) =>
+    set((state) => {
+      const nextPeers = state.peers.filter((p) => p.id !== userId);
+      return recomputeHuddles(state.me, nextPeers, state.layout);
+    }),
+
+  receiveIncomingKnock: (knock) =>
+    set((state) => ({
+      incomingKnocks: [...state.incomingKnocks, knock],
+      waves: [
+        ...state.waves.filter((w) => Date.now() - w.createdAt < 1800),
+        {
+          id: `wave-${Date.now()}`,
+          x: state.me.x,
+          y: state.me.y,
+          color: '#e0643b',
+          createdAt: Date.now(),
+        },
+      ],
+    })),
+
+  receiveEmojiBurst: (burst) =>
+    set((state) => ({
+      emojiBursts: [
+        ...state.emojiBursts.filter((b) => Date.now() - b.createdAt < 2200),
+        burst,
+      ],
     })),
 }));
