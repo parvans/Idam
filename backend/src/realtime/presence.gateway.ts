@@ -13,11 +13,14 @@ import {
   computeHuddleClusters,
   detectZone,
   resolveWallCollisions,
+  type AnnotationCursor,
+  type AnnotationStroke,
   type ClientToServerEvents,
   type DeskState,
   type KnockEvent,
   type PresenceMember,
   type ServerToClientEvents,
+  type StickyPointer,
 } from '@idam/shared';
 import { verifyIdamToken, type IdamJwtPayload } from '../common/jwt';
 import { DataStoreService } from '../storage/data-store.service';
@@ -398,6 +401,45 @@ export class PresenceGateway
       y: payload.y,
       createdAt: Date.now(),
     });
+  }
+
+  @SubscribeMessage('annotation:cursor')
+  handleAnnotationCursor(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() payload: Omit<AnnotationCursor, 'updatedAt'> & { roomId?: string }
+  ) {
+    const session = this.sessions.get(client.id);
+    if (!session) return;
+    const roomId = payload.roomId ?? session.user.allowedRoomId ?? 'room-design-studio';
+    client
+      .to(`ws:${session.workspaceSlug}:room:${roomId}`)
+      .emit('annotation:cursor' as never, { ...payload, updatedAt: Date.now() } as never);
+  }
+
+  @SubscribeMessage('annotation:stroke')
+  handleAnnotationStroke(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() payload: AnnotationStroke & { roomId?: string }
+  ) {
+    const session = this.sessions.get(client.id);
+    if (!session) return;
+    const roomId = payload.roomId ?? session.user.allowedRoomId ?? 'room-design-studio';
+    client
+      .to(`ws:${session.workspaceSlug}:room:${roomId}`)
+      .emit('annotation:stroke' as never, payload as never);
+  }
+
+  @SubscribeMessage('annotation:sticky')
+  handleAnnotationSticky(
+    @ConnectedSocket() client: Socket,
+    @MessageBody() payload: StickyPointer & { roomId?: string }
+  ) {
+    const session = this.sessions.get(client.id);
+    if (!session) return;
+    const roomId = payload.roomId ?? session.user.allowedRoomId ?? 'room-design-studio';
+    client
+      .to(`ws:${session.workspaceSlug}:room:${roomId}`)
+      .emit('annotation:sticky' as never, payload as never);
   }
 
   private getOrCreateWorkspaceMap(slug: string): Map<string, PresenceMember> {

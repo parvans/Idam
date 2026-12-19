@@ -15,10 +15,13 @@ import type {
   Point,
   StickyPointer,
 } from '@idam/shared';
+import { LiveKitSpatialBridge } from '@/audio/LiveKitSpatialBridge';
 
 interface ScreenAnnotationStageProps {
   userName: string;
   userColor: string;
+  workspaceSlug?: string;
+  roomId?: string;
 }
 
 type AnnotationTool = 'LASER' | 'STICKY';
@@ -29,10 +32,13 @@ const STICKY_TTL_MS = 8000;
 export function ScreenAnnotationStage({
   userName,
   userColor,
+  workspaceSlug = 'idam-hq',
+  roomId = 'room-design-studio',
 }: ScreenAnnotationStageProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const liveKitRef = useRef<LiveKitSpatialBridge | null>(null);
 
   const [tool, setTool] = useState<AnnotationTool>('LASER');
   const [liveStreamActive, setLiveStreamActive] = useState(false);
@@ -97,10 +103,40 @@ export function ScreenAnnotationStage({
   };
 
   useEffect(() => {
+    const lk = new LiveKitSpatialBridge(null, {
+      onRemoteScreenTrack: (_participantId, track) => {
+        if (track && videoRef.current) {
+          track.attach(videoRef.current);
+          setLiveStreamActive(true);
+        } else if (!track && !streamRef.current) {
+          setLiveStreamActive(false);
+        }
+      },
+      onAnnotationData: (msg) => {
+        if (msg.kind === 'CURSOR') {
+          const others = remoteCursorsRef.current.filter(
+            (c) => c.userId !== msg.cursor.userId
+          );
+          remoteCursorsRef.current = [...others, msg.cursor];
+        } else if (msg.kind === 'STROKE') {
+          strokesRef.current.push(msg.stroke);
+        } else if (msg.kind === 'STICKY') {
+          stickiesRef.current.push(msg.sticky);
+        } else if (msg.kind === 'CLEAR') {
+          strokesRef.current = [];
+          stickiesRef.current = [];
+        }
+      },
+    });
+    liveKitRef.current = lk;
+    void lk.connect(workspaceSlug, roomId);
+
     return () => {
+      lk.disconnect();
+      liveKitRef.current = null;
       stopScreenShare();
     };
-  }, []);
+  }, [workspaceSlug, roomId]);
 
   // 60fps overlay render loop: fading laser strokes, sticky pointers, and named cursors
   useEffect(() => {
@@ -297,6 +333,7 @@ export function ScreenAnnotationStage({
             onClick={() => {
               strokesRef.current = [];
               stickiesRef.current = [];
+              liveKitRef.current?.sendAnnotation({ kind: 'CLEAR' });
             }}
             className="inline-flex items-center gap-1 rounded-xl border border-idam-stone px-2.5 py-1.5 text-xs font-semibold text-idam-bark hover:bg-idam-cream"
           >
@@ -406,19 +443,18 @@ export function ScreenAnnotationStage({
           onPointerDown={(e) => {
             const pt = toNormalized(e);
             if (tool === 'STICKY') {
-              stickiesRef.current = [
-                ...stickiesRef.current,
-                {
-                  id: `pin-${Date.now()}`,
-                  userId: 'local-user',
-                  userName,
-                  color: userColor,
-                  nx: pt.x,
-                  ny: pt.y,
-                  label: stickyLabel.trim() || 'Look here',
-                  createdAt: Date.now(),
-                },
-              ];
+              const sticky: StickyPointer = {
+                id: `pin-${Date.now()}`,
+                userId: 'local-user',
+                userName,
+                color: userColor,
+                nx: pt.x,
+                ny: pt.y,
+                label: stickyLabel.trim() || 'Look here',
+                createdAt: Date.now(),
+              };
+              stickiesRef.current = [...stickiesRef.current, sticky];
+              liveKitRef.current?.sendAnnotation({ kind: 'STICKY', sticky });
               return;
             }
             activeStrokeRef.current = {
@@ -430,25 +466,41 @@ export function ScreenAnnotationStage({
             };
           }}
           onPointerMove={(e) => {
+            const pt = toNormalized(e);
+            liveKitRef.current?.sendAnnotation({
+              kind: 'CURSOR',
+              cursor: {
+                userId: 'local-user',
+                name: userName,
+                color: userColor,
+                nx: pt.x,
+                ny: pt.y,
+                updatedAt: Date.now(),
+              },
+            });
             if (!activeStrokeRef.current) return;
-            activeStrokeRef.current.points.push(toNormalized(e));
+            activeStrokeRef.current.points.push(pt);
             activeStrokeRef.current.createdAt = Date.now();
           }}
           onPointerUp={() => {
             if (activeStrokeRef.current) {
-              strokesRef.current.push({
+              const completed = {
                 ...activeStrokeRef.current,
                 createdAt: Date.now(),
-              });
+              };
+              strokesRef.current.push(completed);
+              liveKitRef.current?.sendAnnotation({ kind: 'STROKE', stroke: completed });
               activeStrokeRef.current = null;
             }
           }}
           onPointerLeave={() => {
             if (activeStrokeRef.current) {
-              strokesRef.current.push({
+              const completed = {
                 ...activeStrokeRef.current,
                 createdAt: Date.now(),
-              });
+              };
+              strokesRef.current.push(completed);
+              liveKitRef.current?.sendAnnotation({ kind: 'STROKE', stroke: completed });
               activeStrokeRef.current = null;
             }
           }}

@@ -12,6 +12,7 @@ import { Camera } from '@/engine/Camera';
 import { CanvasEngine } from '@/engine/CanvasEngine';
 import { SimulationBotDriver } from '@/engine/SimulationBotDriver';
 import { SpatialAudioClient } from '@/audio/SpatialAudioClient';
+import type { LiveKitSpatialBridge } from '@/audio/LiveKitSpatialBridge';
 import type { IdamSocketClient } from '@/adapters/socketClient';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
 
@@ -19,6 +20,7 @@ interface WorkspaceCanvasProps {
   cameraRef: React.MutableRefObject<Camera>;
   audioClientRef: React.MutableRefObject<SpatialAudioClient | null>;
   socketClientRef?: React.MutableRefObject<IdamSocketClient | null>;
+  liveKitRef?: React.MutableRefObject<LiveKitSpatialBridge | null>;
   spatialAudioEnabled: boolean;
 }
 
@@ -26,6 +28,7 @@ export function WorkspaceCanvas({
   cameraRef,
   audioClientRef,
   socketClientRef,
+  liveKitRef,
   spatialAudioEnabled,
 }: WorkspaceCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -206,9 +209,11 @@ export function WorkspaceCanvas({
         }
       }
 
-      // 3. Update spatial audio gain & stereo panning
+      // 3. Update spatial audio gain & stereo panning (Web Audio + LiveKit SFU culling)
       const latest = useWorkspaceStore.getState();
-      if (audioClientRef.current?.isEnabled()) {
+      if (liveKitRef?.current?.isConnected()) {
+        liveKitRef.current.syncSpatialAudio(latest.me, latest.peers, latest.layout);
+      } else if (audioClientRef.current?.isEnabled()) {
         for (const peer of latest.peers) {
           const audioState = computeMemberAudioState(latest.me, peer, latest.layout);
           audioClientRef.current.updatePeerSpatial(
@@ -244,7 +249,7 @@ export function WorkspaceCanvas({
 
     rafId = requestAnimationFrame(frame);
     return () => cancelAnimationFrame(rafId);
-  }, [audioClientRef, cameraRef, socketClientRef]);
+  }, [audioClientRef, cameraRef, liveKitRef, socketClientRef]);
 
   const getWorldPoint = (e: React.PointerEvent<HTMLCanvasElement>): Point => {
     const canvas = canvasRef.current;

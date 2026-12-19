@@ -195,6 +195,8 @@ function FocusedRoomContent() {
             <ScreenAnnotationStage
               userName={displayName}
               userColor={profile.avatarColor || me.avatarColor}
+              workspaceSlug={slug}
+              roomId={roomId}
             />
           )}
         </div>

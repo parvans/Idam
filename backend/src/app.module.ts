@@ -1,6 +1,7 @@
 import { Controller, Get, Inject, Module } from '@nestjs/common';
 import { AuthModule } from './auth/auth.module';
 import { InvitesModule } from './invites/invites.module';
+import { MediaModule } from './media/media.module';
 import { PostItsModule } from './postits/postits.module';
 import { RealtimeModule } from './realtime/realtime.module';
 import { RoomsModule } from './rooms/rooms.module';
@@ -31,6 +32,7 @@ class HealthController {
     RoomsModule,
     PostItsModule,
     InvitesModule,
+    MediaModule,
     RealtimeModule,
     YjsModule,
   ],

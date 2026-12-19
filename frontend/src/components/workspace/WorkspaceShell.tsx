@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Camera } from '@/engine/Camera';
 import { SpatialAudioClient } from '@/audio/SpatialAudioClient';
+import { LiveKitSpatialBridge } from '@/audio/LiveKitSpatialBridge';
 import { IdamSocketClient } from '@/adapters/socketClient';
 import { useLocalProfileStore } from '@/store/useLocalProfileStore';
 import { useWorkspaceStore } from '@/store/useWorkspaceStore';
@@ -32,6 +33,7 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
   const cameraRef = useRef(new Camera(980, 360, 0.92));
   const audioClientRef = useRef<SpatialAudioClient | null>(null);
   const socketClientRef = useRef<IdamSocketClient | null>(null);
+  const liveKitRef = useRef<LiveKitSpatialBridge | null>(null);
 
   const [drawerOpen, setDrawerOpen] = useState(true);
   const [spatialAudioEnabled, setSpatialAudioEnabled] = useState(false);
@@ -49,8 +51,43 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
   const huddles = useWorkspaceStore((s) => s.huddles);
   const selectedDeskId = useWorkspaceStore((s) => s.selectedDeskId);
   const hydrateMeFromProfile = useWorkspaceStore((s) => s.hydrateMeFromProfile);
+  const shoulderTap = useWorkspaceStore((s) => s.shoulderTap);
   const selectDesk = useWorkspaceStore((s) => s.selectDesk);
   const toggleHuddleRecapCapture = useWorkspaceStore((s) => s.toggleHuddleRecapCapture);
+
+  useEffect(() => {
+    if (!audioClientRef.current) {
+      audioClientRef.current = new SpatialAudioClient();
+    }
+    const lk = new LiveKitSpatialBridge(audioClientRef.current);
+    liveKitRef.current = lk;
+    void lk.connect(workspaceSlug, 'floor');
+
+    return () => {
+      lk.disconnect();
+      liveKitRef.current = null;
+    };
+  }, [workspaceSlug]);
+
+  // Sync explicit hardware mic/camera/screen-share escalation & 15s Shoulder Tap to LiveKit
+  useEffect(() => {
+    const lk = liveKitRef.current;
+    if (!lk?.isConnected()) return;
+    const micLive = !me.isMuted || Boolean(shoulderTap?.active);
+    void lk.setMicEnabled(micLive);
+  }, [me.isMuted, shoulderTap?.active]);
+
+  useEffect(() => {
+    const lk = liveKitRef.current;
+    if (!lk?.isConnected()) return;
+    void lk.setCameraEnabled(me.isCameraOn);
+  }, [me.isCameraOn]);
+
+  useEffect(() => {
+    const lk = liveKitRef.current;
+    if (!lk?.isConnected()) return;
+    void lk.setScreenShareEnabled(me.isScreenSharing);
+  }, [me.isScreenSharing]);
 
   useEffect(() => {
     const client = new IdamSocketClient();
@@ -142,6 +179,7 @@ export function WorkspaceShell({ workspaceSlug }: WorkspaceShellProps) {
         cameraRef={cameraRef}
         audioClientRef={audioClientRef}
         socketClientRef={socketClientRef}
+        liveKitRef={liveKitRef}
         spatialAudioEnabled={spatialAudioEnabled}
       />
 

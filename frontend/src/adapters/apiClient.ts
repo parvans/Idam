@@ -146,4 +146,16 @@ export const idamApi = {
       }
     );
   },
+
+  async fetchLiveKitToken(workspaceSlug: string, roomId: string) {
+    return requestJson<{
+      token: string;
+      livekitUrl: string;
+      roomName: string;
+      identity: string;
+    }>('/api/media/token', {
+      method: 'POST',
+      body: JSON.stringify({ workspaceSlug, roomId }),
+    });
+  },
 };
